@@ -1,0 +1,11 @@
+{
+  "name": "little-world-games",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test games/*/tests/*.mjs tests/*.mjs",
+    "check": "node scripts/check-site.mjs",
+    "start": "python3 -m http.server 5173"
+  }
+}

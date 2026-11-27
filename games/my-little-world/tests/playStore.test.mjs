@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {AdventureStore,restoreSession} from '../src/playStore.js';
+import {createMemory,createLunch,placeFood,createWash} from '../src/playLogic.js';
+let saved=null,writing=0,peak=0;const lib={getUserGameState:async()=>({state:{avatar:{skinIndex:3},stars:{my_body:2}}}),saveUserGameState:async data=>{writing++;peak=Math.max(peak,writing);await new Promise(r=>setTimeout(r,8));saved=data;writing--;}};
+const store=new AdventureStore(lib);await store.load();const memory=createMemory(2,5);memory.open=[0,1];memory.matched=['hear'];store.snapshot({world:'senses',level:2,data:{model:memory}});const first=store.flush();store.progress.muted=true;store.flush();await first;assert.equal(peak,1);assert.equal(saved.adventureV2.muted,true);assert.equal(saved.avatar.skinIndex,3);assert.deepEqual(restoreSession(saved.adventureV2.session).model.open,[]);assert.deepEqual(restoreSession(saved.adventureV2.session).model.matched,['hear']);
+const lunch=createLunch(1);placeFood(lunch,{id:'apple',x:1,y:0,rotation:0});store.snapshot({world:'lunch',level:1,data:{model:lunch}});await store.flush();const reloaded=new AdventureStore({getUserGameState:async()=>({state:saved})});await reloaded.load();assert.deepEqual(restoreSession(reloaded.progress.session).model.placements,lunch.placements);store.complete('lunch',1);await store.flush();assert.equal(saved.adventureV2.clears.lunch[1],1);assert.equal(saved.adventureV2.session,null);
+const wash=createWash(2);wash.step='done';assert.equal(restoreSession({world:'wash',level:2,data:{model:wash}}).model.step,'scrub');
+console.log('Adventure persistence passed: SDK state envelope, serialized writes, original avatar/progress preservation, safe memory/lunch restore and completion.');

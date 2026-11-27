@@ -1,0 +1,13 @@
+{
+  "editorPipPosition": {
+    "x": 360,
+    "y": 375
+  },
+  "settings": {
+    "grade": 1,
+    "questionsPerRound": 5,
+    "readAloud": true,
+    "adaptiveDifficulty": true,
+    "soundEnabled": true
+  }
+}

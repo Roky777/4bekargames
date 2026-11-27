@@ -1,0 +1,811 @@
+{
+  "cozy_home_background": {
+    "url": "../../assets/generated/20aa9a99e61301adeea4.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "background",
+    "view": "front-view"
+  },
+  "pip_idle": {
+    "url": "../../assets/generated/40a15058d10499dc9291.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      787,
+      1218
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "character",
+    "view": "front-view"
+  },
+  "pip_wash": {
+    "url": "../../assets/generated/21661cb08ba80ef9e75e.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      820,
+      1264
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "character",
+    "view": "front-view"
+  },
+  "pip_dress": {
+    "url": "../../assets/generated/ded49496b36375efa127.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      803,
+      1264
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "character",
+    "view": "front-view"
+  },
+  "pip_breakfast": {
+    "url": "../../assets/generated/7651e67a0dfefd10c302.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      820,
+      1264
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "character",
+    "view": "front-view"
+  },
+  "tile_wash": {
+    "url": "../../assets/generated/9f3cd3dc2a75075c001a.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      688,
+      820
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "icon",
+    "view": "front-view"
+  },
+  "tile_dress": {
+    "url": "../../assets/generated/36cce19dbd69c513ae8d.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      860,
+      737
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "icon",
+    "view": "front-view"
+  },
+  "tile_breakfast": {
+    "url": "../../assets/generated/0e53716b992b07cfeca8.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      873,
+      784
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "icon",
+    "view": "front-view"
+  },
+  "bathroom_background": {
+    "url": "../../assets/generated/396731fb81c4695015b3.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "background",
+    "view": "front-view"
+  },
+  "pip_brush": {
+    "url": "../../assets/generated/bee5dc5026921f2a1737.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      821,
+      1264
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "character",
+    "view": "front-view"
+  },
+  "alarm_clock": {
+    "url": "../../assets/generated/3ce3bd887a679b1a6fee.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      725,
+      822
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "toothbrush": {
+    "url": "../../assets/generated/30c016c79135c2a77269.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      813,
+      909
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "smile_teeth": {
+    "url": "../../assets/generated/061c52dfbf293bb1e67d.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1195,
+      671
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "hand_pair": {
+    "url": "../../assets/generated/218aef0e94810ae2e70a.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1237,
+      806
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "pip_sleep": {
+    "url": "../../assets/generated/08f546a5b362aebe5c64.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1052,
+      596
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "character",
+    "view": "side-view"
+  },
+  "town_background": {
+    "url": "../../assets/generated/c5cdd58c01063c2b27ce.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "background",
+    "view": "front-view"
+  },
+  "kitchen_background": {
+    "url": "../../assets/generated/365a15a01d28e64aafcd.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "background",
+    "view": "front-view"
+  },
+  "classroom_background": {
+    "url": "../../assets/generated/e459d872beb25954f232.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "background",
+    "view": "front-view"
+  },
+  "pip_wave": {
+    "url": "../../assets/generated/a47c8ceefe93223818f3.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      821,
+      1264
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "character",
+    "view": "front-view"
+  },
+  "lunchbox_open": {
+    "url": "../../assets/generated/a825f622d79a3f4276f3.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      885,
+      961
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "food_apple": {
+    "url": "../../assets/generated/f2645f8046729e6be215.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      657,
+      788
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "food_sandwich": {
+    "url": "../../assets/generated/326e64c8ebab6ebdd04a.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      859,
+      702
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "food_water": {
+    "url": "../../assets/generated/11d5809b897f0342df33.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      427,
+      771
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "food_broccoli": {
+    "url": "../../assets/generated/7354aba8224b3e881610.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      819,
+      876
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "food_cookie": {
+    "url": "../../assets/generated/ab0d8a04188d62ce3b77.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      780,
+      801
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "sensory_bell": {
+    "url": "../../assets/generated/d2bf440d7ffd3c8f5c6e.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      485,
+      939
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "ui_wood_plaque": {
+    "url": "../../assets/generated/9171f52a86778ac42f14.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1360,
+      840
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "ui",
+    "view": "front-view"
+  },
+  "ui_teal_button": {
+    "url": "../../assets/generated/5d354816d4fe5525d225.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1360,
+      840
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "ui",
+    "view": "front-view"
+  },
+  "ui_wicker_basket": {
+    "url": "../../assets/generated/bdfcb15f74d8b5e310ef.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1000,
+      960
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "ui_felt_card": {
+    "url": "../../assets/generated/b5a2be5bb49c65cf7e63.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      960,
+      1000
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "ui",
+    "view": "front-view"
+  },
+  "fg_leaves_blur": {
+    "url": "../../assets/generated/e2f011c56d79b90be1e7.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      960,
+      1000
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "foreground",
+    "view": "front-view"
+  },
+  "ornate_mirror": {
+    "url": "../../assets/generated/e6ccfe6cdaf160ce8b65.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      580,
+      1340
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "cartoon_bedroom_bg": {
+    "url": "../../assets/generated/f5915babc277f45cbf60.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "background",
+    "view": "front-view"
+  },
+  "cartoon_classroom_bg": {
+    "url": "../../assets/generated/286bb644cb8b52742979.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "background",
+    "view": "front-view"
+  },
+  "cartoon_bin_green": {
+    "url": "../../assets/generated/5d5bd3915c87e11b7d75.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1000,
+      960
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "cartoon_bin_yellow": {
+    "url": "../../assets/generated/4876636008dadbb9d5b8.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1000,
+      960
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "cartoon_car": {
+    "url": "../../assets/generated/9104f6c4debb90827b20.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      1360,
+      840
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "side-view"
+  },
+  "cartoon_helper": {
+    "url": "../../assets/generated/4dc2d7089e3e5faa06e6.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      800,
+      1000
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "character",
+    "view": "front-view"
+  },
+  "cartoon_helmet": {
+    "url": "../../assets/generated/f95d4ab478fd4b7762b0.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      960,
+      960
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "cartoon_banana": {
+    "url": "../../assets/generated/2ffd5d1cc2fa380bf6fe.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      800,
+      1000
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "cartoon_carrot": {
+    "url": "../../assets/generated/4229582db88c59de9d2b.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      800,
+      1000
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "cartoon_candy": {
+    "url": "../../assets/generated/beef8b0ded3f0fa9d1e5.webp",
+    "type": "image",
+    "prompt": null,
+    "description": null,
+    "subtype": null,
+    "aspect_ratio": [
+      960,
+      960
+    ],
+    "compression_suggestion": "original",
+    "duration_secs": null,
+    "loop": null,
+    "opus_url": null,
+    "animation": null,
+    "size_hint": "object",
+    "view": "front-view"
+  },
+  "adventure_rooms_v2": {
+    "url": "../../assets/generated/aaf098a53d08d6b99036.webp",
+    "type": "image",
+    "description": "Body & Healthy Habits: consistent illustrated rooms atlas."
+  },
+  "adventure_foods_v2": {
+    "url": "../../assets/generated/78e127d5309a61f26891.webp",
+    "type": "image",
+    "description": "Body & Healthy Habits: consistent illustrated foods atlas."
+  },
+  "adventure_props_v2": {
+    "url": "../../assets/generated/136be2c43b99cc2f5711.webp",
+    "type": "image",
+    "description": "Body & Healthy Habits: consistent illustrated props atlas."
+  },
+  "adventure_actions_v2": {
+    "url": "../../assets/generated/f73504382ffd86142373.webp",
+    "type": "image",
+    "description": "Clear pictorial actions: calm breath, trusted adult, tidy, rest, drink water and stretch."
+  },
+  "body_hero_idle_v2": {
+    "url": "../../assets/generated/7ac015996a773e20ed3a.webp",
+    "type": "image",
+    "description": "Illustrated whole-character idle animation: 4 columns, 2 rows, 8 fixed-camera frames."
+  },
+  "body_hero_wave_v2": {
+    "url": "../../assets/generated/e385a4355ccdeaed3ca6.webp",
+    "type": "image",
+    "description": "Illustrated whole-character wave animation: 4 columns, 2 rows, 8 fixed-camera frames."
+  },
+  "body_hero_walk_v2": {
+    "url": "../../assets/generated/c4a7ae5f65ae56a93b22.webp",
+    "type": "image",
+    "description": "Illustrated whole-character walk animation: 4 columns, 2 rows, 8 fixed-camera frames."
+  },
+  "body_hero_cheer_v2": {
+    "url": "../../assets/generated/a50ac7f098ba4aa13d8d.webp",
+    "type": "image",
+    "description": "Illustrated whole-character cheer animation: 4 columns, 2 rows, 8 fixed-camera frames."
+  },
+  "healthy_world_playful_theme_v3": {
+    "animation": null,
+    "aspect_ratio": null,
+    "compression_suggestion": "original",
+    "description": "Gentle playful instrumental adventure theme, generated specifically for Body & Healthy Habits; seamless background loop.",
+    "duration_secs": 43.189125,
+    "loop": true,
+    "opus_url": "../../assets/generated/8fe881844caa328de5f1.ogg",
+    "prompt": "A warm charming premium children's adventure game instrumental loop for ages 6-7. Gentle bouncy pizzicato strings, soft marimba and wooden xylophone melody, little flute replies, light brushed shaker and soft hand percussion. Sunny curious storybook picnic mood, lively but comfortable, around 100 BPM. Memorable tasteful melody with breathing space and small playful variations. Soft clean mix, no sharp high notes, no heavy bass, no loud drums, no vocals, no speech, no sound effects. Seamless loop, no big finale. Keep it pleasant for repeated play and quiet under optional spoken guidance.",
+    "subtype": "music",
+    "type": "audio",
+    "url": "../../assets/generated/2da69e3a5cc5596acf13.mp3"
+  }
+}

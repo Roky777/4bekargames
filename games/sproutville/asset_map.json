@@ -1,0 +1,205 @@
+{
+  "title_farm_bg": {
+    "url": "../../assets/generated/6ec15a58ec94a42c9f8d.webp",
+    "type": "image",
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "description": "Bright cheerful kids' mobile game title background, portrait. Bold flat cartoon vector style with thick smooth dark outlines, saturated candy colours, simple soft cel shading. A sunny farm: big round green hills, a cute red barn with a smiling face-like window, a little glass greenhouse, a winding yellow path, fluffy white clouds in a bright blue sky, a few big flowers and sunflowers in front. Leave the top third mostly sky for a logo and an open grassy area in the middle. Super cute, like a top preschool learning app. No text, no characters."
+  },
+  "farm_map_bg": {
+    "url": "../../assets/generated/4260f63e1c625302f280.webp",
+    "type": "image",
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "description": "Bright cheerful kids' mobile game map background, portrait, seen from a high angle. Bold flat cartoon vector style with thick smooth dark outlines, saturated candy colours, simple cel shading. A big bright green meadow with a wide winding yellow dirt path that loops through the whole screen, little bushes, flowers, a tiny stream at one side, a strip of blue sky with fluffy clouds at the very top. Large open grass spaces along the path for buildings to be placed later. No buildings, no text, no characters. Super cute preschool app style."
+  },
+  "greenhouse_bg": {
+    "url": "../../assets/generated/b691864ec4aa95a2b312.webp",
+    "type": "image",
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "description": "Bright cheerful kids' mobile game background, portrait: inside a sunny cartoon greenhouse. Bold flat cartoon vector style with thick smooth dark outlines, saturated candy colours, simple cel shading. Big glass panes with white frames and a bright blue sky outside, a few hanging plant pots with cute leaves at the top corners, shelves with tiny pots along the side edges, a clean pale green tiled floor. The whole middle and lower area is open and uncluttered for gameplay. No text, no characters. Super cute preschool app style."
+  },
+  "garden_beds_bg": {
+    "url": "../../assets/generated/bb9a8e92c2c18d081d0c.webp",
+    "type": "image",
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "description": "Bright cheerful kids' mobile game background, portrait: a sunny cartoon backyard garden. Bold flat cartoon vector style with thick smooth dark outlines, saturated candy colours, simple cel shading. Bright blue sky with fluffy clouds and a smiling sun in the top corner, a white picket fence, round bushes with flowers along the sides, a big flat green lawn filling the middle and bottom, open and uncluttered for gameplay. No text, no characters. Super cute preschool app style."
+  },
+  "crop_field_bg": {
+    "url": "../../assets/generated/0d8788e4a604ebd43f8d.webp",
+    "type": "image",
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "description": "Bright cheerful kids' mobile game background, portrait: a sunny cartoon farm field. Bold flat cartoon vector style with thick smooth dark outlines, saturated candy colours, simple cel shading. Bright blue sky with fluffy clouds, a small red barn and a silo far away on a green hill at the top, then a huge open area of light green grass with a few soft brown soil patches, open and uncluttered for a tractor driving game. No text, no characters, no roads. Super cute preschool app style."
+  },
+  "market_stall_bg": {
+    "url": "../../assets/generated/6656433e68db6da53be8.webp",
+    "type": "image",
+    "aspect_ratio": [
+      1024,
+      1536
+    ],
+    "description": "Bright cheerful kids' mobile game background, portrait: a sunny cartoon village market square. Bold flat cartoon vector style with thick smooth dark outlines, saturated candy colours, simple cel shading. A red-and-white striped awning across the very top with colourful bunting, cute little houses and trees in the background, a bright paved square in the middle, a long wooden market counter across the lower part of the screen. Open space in the middle for customers to stand. No text, no characters, no food. Super cute preschool app style."
+  },
+  "sprout_hero": {
+    "url": "../../assets/generated/a3a386d3125644b04d4e.webp",
+    "type": "image",
+    "aspect_ratio": [
+      843,
+      1239
+    ],
+    "description": "Redraw this exact character, Sprout the little green seedling mascot (round green bean body, two big leaves on top, big shiny brown eyes, rosy cheeks, little arms and feet), in a bold flat cartoon vector style with thick smooth dark outlines, bright saturated lime green, simple cel shading with one white gloss highlight. Full body, front view, waving happily with a big open smile. Super cute preschool learning-app mascot. Isolated, centered, no text."
+  },
+  "customer_bunny": {
+    "url": "../../assets/generated/36396bbce84ecd0a9ba8.webp",
+    "type": "image",
+    "aspect_ratio": [
+      616,
+      1264
+    ],
+    "description": "Redraw this exact character, a cute bunny shopkeeper in a little apron, in a bold flat cartoon vector style with thick smooth dark outlines, bright saturated colours, simple cel shading with a white gloss highlight. Full body, front view, standing, happy big smile, big shiny eyes. Super cute preschool learning-app character. Isolated, centered, no text."
+  },
+  "customer_mole": {
+    "url": "../../assets/generated/9a4b3104c4cfc3aa4303.webp",
+    "type": "image",
+    "aspect_ratio": [
+      815,
+      1086
+    ],
+    "description": "Redraw this exact character, a cute mole inventor with round glasses, orange striped scarf and a tool belt, in a bold flat cartoon vector style with thick smooth dark outlines, bright saturated colours, simple cel shading with a white gloss highlight. Full body, front view, standing, happy big smile. Super cute preschool learning-app character. Isolated, centered, no text."
+  },
+  "customer_chef": {
+    "url": "../../assets/generated/b5bb1819b1b2190e0568.webp",
+    "type": "image",
+    "aspect_ratio": [
+      637,
+      1264
+    ],
+    "description": "Redraw this exact character, a cute brown bear chef with a white chef hat, checked apron and a wooden spoon, in a bold flat cartoon vector style with thick smooth dark outlines, bright saturated colours, simple cel shading with a white gloss highlight. Full body, front view, standing, happy big smile. Super cute preschool learning-app character. Isolated, centered, no text."
+  },
+  "sfx_pop": {
+    "url": "../../assets/generated/0826fca4d3f70b076a32.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 1.09,
+    "description": "cute cartoon bubble pop with a tiny sparkly chime, kids game, bright and short"
+  },
+  "sfx_boing": {
+    "url": "../../assets/generated/4d625890bff779c63cc7.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 2,
+    "description": "soft friendly cartoon boing spring bounce, gentle and funny, kids game, not harsh"
+  },
+  "sfx_coin": {
+    "url": "../../assets/generated/3923c6df42120fa78c0d.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 1.25,
+    "description": "bright cartoon coin collect clink with a happy sparkle, kids game"
+  },
+  "sfx_whistle": {
+    "url": "../../assets/generated/cd464c544d1aef672757.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 2.58,
+    "description": "cute toy steam train whistle toot toot then chugging start, cartoon, kids game"
+  },
+  "sfx_tractor": {
+    "url": "../../assets/generated/acd3fb090628928c8541.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 2,
+    "description": "cute small cartoon toy tractor engine putt putt driving with a little horn beep, kids game"
+  },
+  "sfx_cheer": {
+    "url": "../../assets/generated/ee39517fa302622d43b5.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 2.78,
+    "description": "short happy kids cheer yay with a magical sparkle fanfare, celebration, kids game"
+  },
+  "sfx_tap": {
+    "url": "../../assets/generated/3a7be15376e6c0fbfd80.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 0.77,
+    "description": "soft cute pick-up pluck blip, short, cartoon UI tap for kids game"
+  },
+  "sv_items": {
+    "url": "../../assets/generated/75c097c8486dd4885535.webp",
+    "type": "image",
+    "description": "Cartoon texture atlas: every item, plant stage, food, tool, vehicle and icon (frames in src/painted-atlas.js)."
+  },
+  "sv_ui": {
+    "url": "../../assets/generated/597e07e4c6f67e53c948.webp",
+    "type": "image",
+    "description": "Cartoon UI atlas: card, button, banner, crate, logo sign, conveyor belt, ferris wheel, map places, basket, bucket, sack, cut-away bed."
+  },
+  "bgm_farm": {
+    "url": "../../assets/generated/ea5a0e17708ac418af71.mp3",
+    "type": "audio",
+    "loop": "true",
+    "duration_secs": 53.33625,
+    "description": "Gentle, warm and cheerful background music for a preschool farm learning game: soft ukulele, light glockenspiel and marimba, a little whistled melody, slow relaxed tempo around 90 bpm, cozy and familiar, calm not busy, no drums, no sudden loud parts, seamless loop"
+  },
+  "sfx_chime": {
+    "url": "../../assets/generated/ad1e15bcb729bef02203.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 1.22,
+    "description": "very soft gentle magical twinkle chime, two quick notes, calm and pleasant, for a correct answer in a toddler game, quiet"
+  },
+  "sfx_soft_bump": {
+    "url": "../../assets/generated/1d3f24bd06c276c42604.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 1.77,
+    "description": "very soft muted wooden bloop, gentle 'try again' sound for a toddler game, short, warm, not negative"
+  },
+  "sfx_water": {
+    "url": "../../assets/generated/53949d1928fc8d6ba606.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 1.68,
+    "description": "short gentle cartoon watering can sprinkle splash, soft and pleasant"
+  },
+  "sfx_pluck": {
+    "url": "../../assets/generated/35f4b14b8ea50e48bbdd.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 0.42,
+    "description": "cute soft pop of pulling a vegetable out of the ground, cartoon, gentle"
+  },
+  "sv_sparky": {
+    "url": "../../assets/generated/ca3b7561133ad730e062.webp",
+    "type": "image",
+    "description": "Sparky (approved teardrop-hands version): idle, wave, happy, excited, surprised, walk, hop, think frames."
+  },
+  "sfx_caw": {
+    "url": "../../assets/generated/76bbd70bb756c55dc14c.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 1.98,
+    "description": "funny cartoon crow caw, cheeky and silly, short, for a kids game, not scary"
+  },
+  "sfx_combo": {
+    "url": "../../assets/generated/f93afa4e0aed2b1052a3.mp3",
+    "type": "audio",
+    "loop": "false",
+    "duration_secs": 1.45,
+    "description": "short bright rising sparkle whoosh for a combo streak in a kids game, magical, pleasant, quick"
+  }
+}

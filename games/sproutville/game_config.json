@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "grade": 1,
+    "questionsPerRound": 5,
+    "growDays": 5,
+    "showLabels": true,
+    "sound": true
+  },
+  "editor": {
+    "places": {
+      "seed-tray": { "x": 195, "y": 405 },
+      "farm-beds": { "x": 525, "y": 430 },
+      "crop-field": { "x": 200, "y": 730 },
+      "market-stall": { "x": 525, "y": 755 }
+    }
+  }
+}
