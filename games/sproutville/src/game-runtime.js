@@ -206,7 +206,7 @@ export function startGame(Phaser, mode) {
 
     create() {
       if (window.__STANDALONE && shared.mode !== 'edit') {
-        loadSavedState().then(() => { if (this.scene.isActive()) this.scene.start('lab-activity', {activityId:normalizeFarmNavigation(shared.labState.navigation).activityId}); });
+        loadSavedState().then(() => { if (this.scene.isActive()) this.scene.start('lab-activity', {activityId:window.__ENTRY_ACTIVITY||normalizeFarmNavigation(shared.labState.navigation).activityId}); });
       } else this.scene.start(shared.mode === 'edit' ? 'farm-map' : 'title');
     }
   }

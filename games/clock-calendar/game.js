@@ -55,7 +55,7 @@ async function run(mode) {
   game.scene.add('TrainRoute',TrainRouteScene);
   game.scene.add('TownMap', TownMapScene);game.scene.add('PauseOverlay',PauseScene);
   window.setGameMuted = (muted) => { setAudioMuted(muted); if (muted) window.speechSynthesis?.cancel(); };
-  if (window.__STANDALONE) { const {navigationRoute} = await import('./src/navigationLogic.js'); const {getNavigation} = await import('./src/gameStore.js'); const route = navigationRoute(getNavigation(), config, runMode); game.scene.start(route.scene, route.data); }
+  if (window.__STANDALONE) { const {navigationRoute} = await import('./src/navigationLogic.js'); const {getNavigation,getTrainProgress} = await import('./src/gameStore.js'); const {entryForPlace}=await import('./src/navigationLogic.js'); const entry=window.__ENTRY_PLACE==='train'?{key:'train:'+getTrainProgress().lastMission}:window.__ENTRY_PLACE?entryForPlace(getNavigation(),window.__ENTRY_PLACE):null; const route = navigationRoute(getNavigation(), config, runMode,entry?.key); game.scene.start(route.scene, route.data); }
 }
 
 let fontReady;

@@ -27,9 +27,16 @@ The GitHub Actions workflow tests the game logic, checks local assets/imports, a
 
 ## Child-facing flow
 
-One game card opens the activity directly. Activities use short instructions, picture examples, generous touch targets, encouraging retries, and progress feedback. Animal Mayhem uses a responsive landscape/portrait player with nine hands-on playgrounds through Farm, Jungle, and Pond. Children act directly on the world, with dragging, scrubbing, tapping, animal reactions, and a single **More play** action after each playground. Cartoon art is drawn in `src/cartoonArt.js`; invisible semantic controls provide a keyboard alternative to the scene gestures. Unnecessary guide mascots are removed from active play. Sound can be turned off from the player header.
+The dark website is a four-game launcher. Each game has its own illustrated activity menu, built from that game's background, props, colours, and typography. The player header's **Menu** button opens the current game's menu; **Games** returns to the website.
 
-Original games and generated assets were retrieved from the owner’s Astrocade projects. `shared/boot.js` supplies a small local asset/save adapter for standalone hosting; the original engine APIs remain compatible with Astrocade.
+- **Animal Mayhem:** Adventures, Balloon Buddies, and My Animal Park. The campaign has 72 missions using nine hands-on mechanics across three areas, with two to five waves per mission, snack requests, rhythm sequences, growing plants, scrubbing, and pond routes. Earn coins to place decorations, collect nine animal friends, and improve medals. Balloon Buddies provides a separate replayable popping loop.
+- **Sproutville:** Catch seeds, grow and care for plants, harvest, fill orders, or play Harvest Sorter. The new sorter shuffles balanced boards, gradually adds more objects, saves level progress and medals, and lets earned coins buy scene colours. Farming's existing garden, coins, decorations, and seed unlocks remain available.
+- **Clock & Calendar Town:** The menu opens story, clock, calendar, bakery, and illustrated train activities. Track Builders uses the existing train game's rotating rails, stations, delivery runs, saved boards, and replay seeds. The guided activity path remains available through Continue.
+- **My Little World:** Memory, handwashing, packing, routines, and the new Picnic Kitchen. In the kitchen, assemble food, bake pizza, slice it, and serve a party; levels unlock ingredients and cycle pizza, sandwich, and fruit-bowl play. The original adventure's replay path rotates through the least-played activities after its first completion.
+
+All saves are browser-local. Missed drops do not remove earned progress. New mini-games support dragging and selecting an object followed by its destination. They offer replay, level selection, sound controls, and a pause/menu screen. Animal Park resumes its current mission and completed wave goals. Its new sprite artwork was matched to the original Sproutville atlas. See [art provenance and prompts](docs/ART_DIRECTION.md) and [design research](docs/DESIGN_NOTES.md).
+
+Original games and generated assets were retrieved from the owner’s Astrocade projects. `shared/boot.js` provides local asset and save services for standalone hosting. No Astrocade account or navigation is required.
 
 ## Credits
 

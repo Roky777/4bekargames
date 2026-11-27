@@ -38,6 +38,7 @@ function fail(error) {
 window.addEventListener('message', event => {
   if (event.origin !== location.origin || event.source !== parent || event.data?.source !== 'little-world-hub') return;
   if (event.data.type === 'mute') setMuted(event.data.muted);
+  if (event.data.type === 'menu') { if(window.showGameMenu)window.showGameMenu();else location.reload(); }
 });
 
 try {
@@ -68,8 +69,11 @@ try {
     haptics: { play: () => {}, start: () => {}, stop: () => {} },
   };
   await document.fonts.ready;
-  await import(new URL(slug === 'animal-mayhem' ? 'standalone.js' : 'game.js', gameURL));
-  await window.run('play');
+  await import(new URL(slug === 'animal-mayhem' ? 'park.js' : 'game.js', gameURL));
+  if(slug!=='animal-mayhem'){notify('layout',{wide:true});status.hidden=true;const {chooseActivity}=await import('./activityMenu.js');await chooseActivity(slug,assets);}
+  const arcade=new URLSearchParams(location.search).get('arcade')||window.__ENTRY_ARCADE;
+  if(['pop','sort','route','cook'].includes(arcade)){const {startMiniGame}=await import('./miniGame.js');await startMiniGame(arcade,window.lib);notify('layout',{wide:true});}
+  else{await window.run('play');notify('layout',{wide:slug==='animal-mayhem'});}
   engine = window.__ANIMAL_GAME || window.__CLOCK_GAME || window.__SPROUT_GAME;
   setMuted(muted);
   status.hidden = true;

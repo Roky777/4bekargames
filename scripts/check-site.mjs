@@ -26,4 +26,5 @@ for(const path of paths){
   }
   if(extname(path)==='.html')for(const match of source.matchAll(/(?:src|href)="(\.[^"?#]+)(?:[?#][^"]*)?"/g))if(!await exists(resolve(dirname(path),match[1]))&&match[1]!== './')throw Error(`Broken page reference ${relative(root,path)} -> ${match[1]}`);
 }
+for(const file of ['animals.png','happy.png','jungle.png','pond.png','props.png','decorations.png','food.png','kitchen.png'])if(!await exists(resolve(root,'assets/animal-park',file)))throw Error('Missing game art '+file);
 console.log(`Verified ${GAMES.length} games, ${checked} local asset references, JavaScript syntax, module imports, and page links.`);

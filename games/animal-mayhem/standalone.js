@@ -1,5 +1,5 @@
 import { PLAY_WORLDS, createPlayState, playAction, nextPlay } from './src/logic/sandboxLogic.js';
-import { backdrop, animal, food, tree, oval, box, line, polygon, text, INK } from './src/cartoonArt.js';
+import { backdrop, animal, food, tree, oval, box, line, polygon, text, INK } from './src/parkArt.js';
 import { sfx, setSfxVolume } from './src/audio/sfx.js';
 
 const node=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
@@ -55,8 +55,8 @@ export class AnimalPlayground{
     this.bin={x:W*.87,y:H*.80};this.items=[];
     const add=(type,id,pos,label,r=72*s)=>this.items.push({type,id,...pos,label,r});
     if(kind==='feed'||kind==='bananas'){
-      this.foodPositions.forEach((pos,i)=>add('food',i,pos,kind==='feed'?'Pick an apple':'Pick a banana',63*s));
-      this.petPositions.forEach((pos,i)=>add('pet',i,pos,'Feed '+(kind==='feed'?['cow','horse','pig'][i]:['monkey','elephant','monkey'][i]),115*s));
+      this.foodPositions.forEach((pos,i)=>add('food',i,pos,this.foodForSource?'Pick up '+this.foodForSource(i):kind==='feed'?'Pick an apple':'Pick a banana',63*s));
+      this.petPositions.forEach((pos,i)=>add('pet',i,pos,'Feed '+(kind==='feed'?['cow','rabbit','pig'][i]:['monkey','elephant','monkey'][i]),115*s));
     }else if(kind==='wash')this.dirt.forEach((pos,i)=>{if(!this.state.done.includes(i))add('mud',i,pos,'Wash this muddy spot',76*s);});
     else if(kind==='nest'){this.loose.forEach((pos,i)=>{if(!this.state.done.includes(i))add('twig',i,pos,'Pick up a twig');});add('nest',0,this.nest,'Add a twig to the nest',115*s);}
     else if(kind==='jam')this.drums.forEach((pos,i)=>add('drum',i,pos,['Play the yellow drum','Play the pink drum','Play the blue drum'][i],100*s));
@@ -92,7 +92,7 @@ export class AnimalPlayground{
   drop(drag,p){
     const kind=this.task.kind,s=this.S;
     if(kind==='feed'||kind==='bananas'){
-      const i=this.petPositions.findIndex(pos=>near(p,pos,135*s));if(i>=0&&!this.state.done.includes(i)){this.voice(kind==='feed'?['cow','horse','pig'][i]:i===1?'elephant':'monkey');this.finishAction(i,this.petPositions[i]);}
+      const i=this.petPositions.findIndex(pos=>near(p,pos,135*s));if(i>=0&&!this.state.done.includes(i)){this.voice(kind==='feed'?['cow','rabbit','pig'][i]:i===1?'elephant':'monkey');this.finishAction(i,this.petPositions[i]);}
     }else if(kind==='nest'&&drag.type==='twig'&&near(p,this.nest,145*s))this.finishAction(drag.id,this.nest);
     else if(kind==='water'&&drag.type==='can'){const i=this.plants.findIndex(pos=>near(p,pos,120*s));if(i>=0){this.finishAction(i,this.plants[i]);this.waterUntil=this.time+700;sfx.plop();}}
     else if(kind==='tidy'&&drag.type==='trash'&&near(p,this.bin,140*s))this.finishAction(drag.id,this.bin);
@@ -120,8 +120,8 @@ export class AnimalPlayground{
     const c=this.ctx,W=this.W,H=this.H,s=this.S;if(!W||!H)return;c.setTransform(this.dpr*this.scale,0,0,this.dpr*this.scale,0,0);c.clearRect(0,0,W,H);const t=this.reduceMotion?0:this.time;
     backdrop(c,this.task.world,W,H,t);const k=this.task.kind;
     if(k==='feed'||k==='bananas'){
-      tree(c,this.treePos.x,this.treePos.y,this.portrait?1.3:s,k==='bananas');this.foodPositions.forEach((pos,i)=>{if(this.drag?.type!=='food'||this.drag.id!==i)food(c,k==='feed'?'apple':'banana',pos.x,pos.y,1.15*s);});
-      this.petPositions.forEach((pos,i)=>{const id=k==='feed'?['cow','horse','pig'][i]:['monkey','elephant','monkey'][i];animal(c,id,pos.x,pos.y,110*s,t,this.state.done.includes(i));if(!this.state.done.includes(i)){box(c,pos.x-39*s,pos.y-178*s,78*s,72*s,19*s,'#fffef0',INK,4);food(c,k==='feed'?'apple':'banana',pos.x,pos.y-142*s,.76*s);}});
+      tree(c,this.treePos.x,this.treePos.y,this.portrait?1.3:s,k==='bananas');this.foodPositions.forEach((pos,i)=>{if(this.drag?.type!=='food'||this.drag.id!==i)food(c,this.foodForSource?.(i)||(k==='feed'?'apple':'banana'),pos.x,pos.y,1.15*s);});
+      this.petPositions.forEach((pos,i)=>{const id=k==='feed'?['cow','rabbit','pig'][i]:['monkey','elephant','monkey'][i];animal(c,id,pos.x,pos.y,110*s,t,this.state.done.includes(i));if(!this.state.done.includes(i)){box(c,pos.x-39*s,pos.y-178*s,78*s,72*s,19*s,'#fffef0',INK,4);food(c,this.foodForPet?.(i)||(k==='feed'?'apple':'banana'),pos.x,pos.y-142*s,.76*s);}});
     }else if(k==='wash'){
       oval(c,this.pig.x,this.pig.y+130*s,210*s,37*s,'#b57f63');animal(c,'pig',this.pig.x,this.pig.y,205*s,t,this.state.done.length===3);
       this.dirt.forEach((pos,i)=>{if(!this.state.done.includes(i)){oval(c,pos.x,pos.y,44*s,28*s,'#a8784a','#805a3e',3);oval(c,pos.x+25*s,pos.y-16*s,18*s,16*s,'#a8784a',null);}});
@@ -138,7 +138,7 @@ export class AnimalPlayground{
     }else{
       this.loose.forEach((pos,i)=>{if(!this.state.done.includes(i)&&!(this.drag?.type==='trash'&&this.drag.id===i))food(c,'trash',pos.x,pos.y,1.3*s);});box(c,this.bin.x-60*s,this.bin.y-100*s,120*s,139*s,18*s,'#ffcf48');box(c,this.bin.x-69*s,this.bin.y-111*s,138*s,26*s,8*s,'#efab35');text(c,'↻',this.bin.x,this.bin.y-30*s,80*s,'#2e8059');for(let i=0;i<this.state.done.length;i++)animal(c,'fish',W*(.25+i*.19),H*.66,44*s,t,true);
     }
-    if(this.drag&&this.drag.type!=='duck')food(c,({food:k==='feed'?'apple':'banana',twig:'twig',can:'can',trash:'trash'})[this.drag.type],this.drag.x,this.drag.y,1.6*s);
+    if(this.drag&&this.drag.type!=='duck')food(c,({food:this.foodForSource?.(this.drag.id)||(k==='feed'?'apple':'banana'),twig:'twig',can:'can',trash:'trash'})[this.drag.type],this.drag.x,this.drag.y,1.6*s);
     if(this.selected&&!this.drag){const p=this.selected;oval(c,p.x,p.y,p.r||60*s,p.r||60*s,'#fff9bd44','#ffde35',5);}
     for(const p of this.particles){const age=(this.time-p.at)/1000;c.globalAlpha=1-age;text(c,p.symbol,p.x+p.v*age,p.y-age*100*s,40*s,p.symbol==='♥'?'#ff678f':'#fff09a');c.globalAlpha=1;}
     if(this.phase==='play'&&(this.time-this.lastInteraction>3500||this.time<this.hintUntil)&&!this.drag&&!this.rubbing)this.drawHand(c,s);

@@ -1,4 +1,6 @@
-import {backdrop,animal,tree,oval,line,text} from './games/animal-mayhem/src/cartoonArt.js';
+import {loadParkArt} from './games/animal-mayhem/src/parkArt.js';
+await loadParkArt(['animals','park','farm-items']);
+import {backdrop,animal,tree,oval,line,text} from './games/animal-mayhem/src/parkArt.js';
 import {ITEM_FRAMES} from './games/sproutville/src/painted-atlas.js';
 import { GAMES, gameAssets } from './shared/catalog.js';
 
