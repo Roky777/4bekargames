@@ -1,6 +1,6 @@
 const PROP_NAMES=['eye','ear','nose','mouth','hand','feet','bell','flower','butterfly','teddy','soap','tap','towel','brush','helmet','bike','book','moon','palms','backs','lunchbox','sun','sneakers','kneepads'];
 const FOOD_NAMES=['apple','banana','carrot','broccoli','bread','rice','egg','beans','yogurt','soy','water','strawberry'];
-export const COLORS={ink:'#304b50',cream:'#fff8e8',mint:'#64c7bd',coral:'#ed8b70',gold:'#edb74e',blue:'#63b5db',violet:'#af98ce'};
+export const COLORS={ink:'#263555',cream:'#fff8e8',mint:'#64c7bd',coral:'#ed8b70',gold:'#edb74e',blue:'#63b5db',violet:'#af98ce'};
 export function round(ctx,x,y,w,h,r=22,fill=COLORS.cream,stroke=COLORS.ink,lw=3){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}}
 export function label(ctx,word,x,y,size=28,color=COLORS.ink){ctx.font='700 '+size+'px Fredoka,Arial Rounded MT Bold,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(word,x,y);}
 export function circle(ctx,x,y,r,fill,stroke=COLORS.ink,lw=3){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}}

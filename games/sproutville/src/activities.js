@@ -52,6 +52,7 @@ export function buildActivityView(scene, activityId, grade, callbacks) {
   // Sprout cheers from the bottom-left corner and watches what the child drags.
   const activeSprout = createSprout(scene, 92, 1172, { scale: 0.56 });
   fg.add(activeSprout);
+  if (window.__STANDALONE) activeSprout.setVisible(false);
   const onDrag = (_p, _obj, dragX, dragY) => {
     if (sproutMode === 'idle') sproutMode = 'thinking';
     setCharacterLookTarget(activeSprout, { x: dragX, y: dragY });
@@ -119,7 +120,8 @@ export function buildActivityView(scene, activityId, grade, callbacks) {
         });
       }
     }
-    scene.time.delayedCall(2400,()=>onNext?.());
+    const morePlay = createPrimaryButton(scene,0,162,330,94,'More play ▶',0xffdf50,0,()=>onNext?.(),{fontSize:30});
+    card.add(morePlay);
     root.add(card);
     popInObject(scene, card, 0);
   };

@@ -58,12 +58,11 @@ export class PicturePlayScene extends Phaser.Scene{
   const card=this.tile(360,950,196,204,q.item);picture(this,q.item.image,0,0,157,160,card);card.answer=q.answer;this.draggable(card);
  }
  buildGap(q){
-  this.goalCaption(q.direction==='before'?'What comes before?':'What comes after?');
-  const left=q.direction==='before'?null:q.reference,right=q.direction==='before'?q.reference:null;
-  for(const[def,x]of [[left,310],[right,510]]){const g=panel(this,x,300,150,164,this.layer);if(def)picture(this,def.image,0,0,120,130,g);else text(this,'?',0,0,64,'#b98630',g);}
-  arrow(this,410,300,33,this.layer);
-  q.sequence.forEach((def,i)=>{picture(this,def.image,260+i*110,455,76,84,this.layer);if(i<2)arrow(this,315+i*110,455,20,this.layer);});
-  shufflePictures(q.choices).forEach((def,i)=>{const card=this.tile(210+i*300,805,238,262,def);picture(this,def.image,0,-5,196,203,card);card.answer=def.id;this.choiceButtons.push(card);if(this.mode!=='edit')card.setInteractive({useHandCursor:true}).on('pointerdown',()=>{if(this.busy||this.phase!=='play')return;if(answerIsCorrect(q,def.id)){tick(this,card.x,card.y+90,48,this.layer);this.success();}else this.fail(card);});});
+  this.goalCaption('Finish the little story!');
+  const before=q.direction==='before',gapX=before?230:490,refX=before?490:230;
+  const reference=this.tile(refX,525,215,235,q.reference);picture(this,q.reference.image,0,0,175,185,reference);
+  const slot=this.target(gapX,525,215,235,q.answer);text(this,'?',0,0,65,'#b98630',slot);arrow(this,360,525,35,this.layer);
+  q.choices.forEach((def,i)=>{const card=this.tile(210+i*300,955,210,235,def);picture(this,def.image,0,0,175,185,card);card.answer=def.id;this.draggable(card);});
  }
  buildDrag(q){
   const items=q.items,count=items.length;
@@ -123,10 +122,9 @@ export class PicturePlayScene extends Phaser.Scene{
  }
  checkClock(){if(this.busy||this.phase!=='play'||this.clock?.dragHand)return;if(answerIsCorrect(this.current,this.clock.time)){this.clock.enabled=false;if(this.current.kind==='bakeClock')this.bakeReward();else this.success();}else{this.fail(this.confirm);this.clock.flashWrongHands({hourWrong:Math.floor(this.current.target/60)!==Math.floor(this.clock.time/60),minuteWrong:this.current.target%60!==this.clock.time%60,targetMinutes:this.current.target});}}
  buildTimer(q){
-  this.goalCaption('How many five-minute turns?');picture(this,'symbol_hourglass',450,265,90,116,this.layer);
-  miniClock(this,220,475,89,q.start,this.layer);arrow(this,360,475,46,this.layer);miniClock(this,500,475,89,q.end,this.layer);
-  for(let i=0;i<q.steps;i++){const x=360+(i-(q.steps-1)/2)*95,g=this.add.graphics();g.fillStyle(0xffe4a0).fillCircle(x,660,34);g.lineStyle(3,0xb38d3a).strokeCircle(x,660,34);this.layer.add(g);text(this,5,x,660,30,'#665d38',this.layer);if(i<q.steps-1)arrow(this,x+48,660,24,this.layer);}
-  shufflePictures(q.choices).forEach((value,i)=>{const x=q.choices.length===2?210+i*300:150+i*210,c=this.tile(x,970,180,213,{id:String(value)});picture(this,'symbol_hourglass',0,-45,66,90,c);for(let j=0;j<value;j++){const g=this.add.graphics();g.fillStyle(0x329fb6).fillCircle((j-(value-1)/2)*28,35,9);c.add(g);}text(this,value*5,0,79,24,'#3d6271',c);c.answer=value;this.choiceButtons.push(c);if(this.mode!=='edit')c.setInteractive({useHandCursor:true}).on('pointerdown',()=>{if(this.busy||this.phase!=='play')return;if(answerIsCorrect(q,value))this.bakeReward();else this.fail(c);});});
+  // Turn the oven's hands to bake: children act on the timer itself.
+  this.current={...q,kind:'bakeClock',target:q.end,snap:'five'};
+  this.buildClock(this.current);
  }
  bakeReward(){
   if(this.busy)return;this.busy=true;this.phase='baking';this.demoHand?.destroy();this.hintTimer?.remove();this.clock&&(this.clock.enabled=false);sfx.oven();this.guide?.happy();

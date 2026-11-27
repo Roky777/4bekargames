@@ -2,7 +2,7 @@
 
 Four independent browser games for children, hosted together on GitHub Pages.
 
-- **Animal Mayhem / Little Wild World:** sounds, animal homes, feeding, and nature adventures.
+- **Animal Mayhem / Little Wild World:** feeding, mud scrubbing, nest building, drumming, gardening, duck paddling, frog hopping, and pond cleanup.
 - **Sproutville:** seeds, plant care, farming, and a growing garden.
 - **Clock & Calendar Town:** picture sequences, clocks, weekdays, months, and train puzzles.
 - **My Little World:** senses, handwashing, lunchbox puzzles, and healthy routines.
@@ -27,7 +27,7 @@ The GitHub Actions workflow tests the game logic, checks local assets/imports, a
 
 ## Child-facing flow
 
-One game card opens the activity directly. Activities use short instructions, picture examples, generous touch targets, encouraging retries, and progress feedback. Animal Mayhem uses a responsive landscape/portrait player with nine activities through Farm, Jungle, and Pond, with a single **Keep playing** action after each round. Its illustrated choices are native keyboard and touch buttons. Unnecessary guide mascots are removed from active play. Sound can be turned off from the player header.
+One game card opens the activity directly. Activities use short instructions, picture examples, generous touch targets, encouraging retries, and progress feedback. Animal Mayhem uses a responsive landscape/portrait player with nine hands-on playgrounds through Farm, Jungle, and Pond. Children act directly on the world, with dragging, scrubbing, tapping, animal reactions, and a single **More play** action after each playground. Cartoon art is drawn in `src/cartoonArt.js`; invisible semantic controls provide a keyboard alternative to the scene gestures. Unnecessary guide mascots are removed from active play. Sound can be turned off from the player header.
 
 Original games and generated assets were retrieved from the owner’s Astrocade projects. `shared/boot.js` supplies a small local asset/save adapter for standalone hosting; the original engine APIs remain compatible with Astrocade.
 
