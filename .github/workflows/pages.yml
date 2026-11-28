@@ -30,6 +30,7 @@ jobs:
           cp dist/sproutville.zip _site/downloads/
           cp index.html play.html hub.css hub.js play.js .nojekyll _site/
           cp -R assets shared games _site/
+          cp -R dist/sproutville/. _site/games/sproutville/
           find _site/games -type d -name tests -prune -exec rm -rf '{}' +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
