@@ -72,3 +72,7 @@ The picnic follow-up requires sharing with both guests before rewards. A portion
 ### Follow-up day-part evidence
 
 The matching board, wrong drop, accepted morning card, completed four-card board and next featured activity are retained privately as `rea-apples-day-first2`, `rea-apples-day-wrong`, `rea-apples-day-valid`, `rea-apples-day-board-done` and `rea-apples-day-stage2`. These support clear outlined targets, persistent completed work and brief local feedback. They are observations from the phone, separate from our original game art.
+
+### Physical Android preview follow-up
+
+The local portrait picnic was exercised on the connected Vivo phone through three ingredient drags, baking, knife pickup, all four cutting guides and the picnic transition (`rea-preview24-ready`, `rea-preview24-baking`, `rea-preview24-cut1`, `rea-preview24-cut-all`, `rea-preview24-picnic`). The phone exposed an oven overlapping the dish and handwashing progress icons crossing the instruction panel. The oven now uses the lower counter in portrait; the handwashing strip and turn-hand control have separate vertical space. The following captures showed the next recipe and earned coins, but did not isolate both sharing deliveries, so that gesture gate is covered by runtime tests rather than claimed as a fully captured phone sequence.
