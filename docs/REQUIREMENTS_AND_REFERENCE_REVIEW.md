@@ -33,11 +33,20 @@ Apples & Bananas was observed in its home library, Games library and Sorting fil
 
 The installed reference APK sets were acquired into /private/tmp for private package inspection. No reference code or artwork is included in the repository or deployed site. The browser game changes use original/local assets. A temporary ADB reverse mapping for the local 5173 preview was created; it exposes only the development server to this USB-connected phone while active.
 
-KidloLand’s available restaurant game was also played through pan preparation, cooking, collecting three vegetables into a basket, tool selection and the chopping-board scene. A wrong liquid choice returned to the same step; dragging the three ingredients filled visible stars and advanced to the next physical task. The pan showed changing food and a timer. The cutting screen showed a dotted guide; one subsequent capture showed onion after tomato, but later test inputs did not visibly advance it, so the exact cut acceptance rule and full serving/completion loop remain unverified. These observations support contextual tool use, close-up work surfaces and visible state changes; they do not establish all of the reference’s mechanics.
+KidloLand’s available restaurant game was also played through pan preparation, cooking, collecting three vegetables into a basket, tool selection and the chopping-board scene. A wrong liquid choice returned to the same step; dragging the three ingredients filled visible stars and advanced to the next physical task. The pan showed changing food and a timer. The follow-up phone inspection confirmed the knife is a held draggable object: moving it onto a dotted guide and continuously down the guide separates a slice, exposes the ingredient interior and advances the guide. Four cuts completed the tomato, then the slices collected onto a plate. The same loop completed an onion with distinct ring illustrations. Merely tapping the guide or swiping without holding the knife did not complete these cuts. Cucumber preparation also completed. The next scene assembled those prepared ingredients into a layered burger: the next food had a white outline, incorrect-order drops left the stack unchanged, and valid drops emptied that source plate and visibly increased the stack. Sauce selection and closing the burger were observed next. Dragging the finished burger from the plate to an elephant customer's mouth produced an eating reaction and cleared the plate. The final replay screen remains unverified. These observations support contextual tool use, close-up work surfaces and visible state changes; they do not establish all of the reference’s mechanics.
 
-Apples & Bananas’ later featured shelf offered Time of the Day. Its opening activity used four large illustrated day-part pictures and matching outlines on a fridge inside a kitchen scene. The first drag result was not captured because the phone disconnected. Its completion and replay remain unobserved.
+Apples & Bananas’ later featured shelf offered Time of the Day. Its opening activity used four large illustrated day-part pictures and matching outlines on a fridge inside a kitchen scene. A subsequent connected session completed all four matches: a wrong morning-to-night drop returned to the source, matching cards snapped into the fridge outlines, and brief coloured stars marked successful placements. Completed cards stayed visible. The top-right arrow opened the next featured activity, Find It Fun, a shop scene with pictured objects to find. This does not establish a multi-stage routine campaign or replay variation within Time of the Day.
 
 Package inspection is separate static evidence: KidloLand’s GeneralGamesData contains named clock, animal-food, animal-home and plant-growth entries, and its level XML contains multiple layout records. These are configuration observations, not proof that all entries are available or playable. The REA package inventory is retained locally under parent evidence ev_548fe9eee1a5c6b3eb1714b8438385c6760db1bb9095516f48d26cfd617b1865. No package assets were reused.
+
+### Confirmed knife interaction evidence
+
+- Held knife over the ingredient: `ev_ac9f0801781a7523016777a66af97069ed3c67bee26988c32fa0ee1c1da8b02a`.
+- Completed first physical cut: `ev_d2bea595a12a492b5a44e0c05fe1a94fa123605368af6ee24863e85f8ad64016`.
+- Tomato preparation collected onto a plate: `ev_bd3ff36cd2df69022a2a3c2711c5e8c506af479d4ce3bc9464479ccbec74acad`.
+- Onion preparation collected onto a plate: `ev_a02780f6d47c1c7de2d3c0fc0f1335a22cc8b80caedcf05d2e8c994814b195fd`.
+
+Applied design choices: show a physical knife on the counter, demonstrate pickup, retain the child's grip while dragging, show the food separating at each successful cut, and deliver the prepared meal into a coherent picnic scene. The new cooking wall/worktop and tool share the same outlined cartoon treatment. These are implementation choices informed by the observations, not copies of the reference code or art.
 
 ### Local evidence ledger
 
@@ -57,3 +66,9 @@ Source: https://github.com/morluto/rea/blob/main/docs/guides/android/adb-device-
 ## Remaining comparison coverage
 
 For each app, confirm its displayed identity; inspect the first menu, an animal activity, a growing/sorting activity, and a routine/clock activity when available. Record entry steps, visible objectives, touch target scale, demonstration, wrong-action feedback, animation/reaction timing, round variation, completion, and replay. Separate observed facts from proposed design changes. Do not infer runtime behaviour from filenames or package inventory.
+
+The picnic follow-up requires sharing with both guests before rewards. A portion follows the drag, each recipient reacts, and duplicate deliveries cannot finish the round. Portrait cooking reserves separate recipe, dish, tray and action zones.
+
+### Follow-up day-part evidence
+
+The matching board, wrong drop, accepted morning card, completed four-card board and next featured activity are retained privately as `rea-apples-day-first2`, `rea-apples-day-wrong`, `rea-apples-day-valid`, `rea-apples-day-board-done` and `rea-apples-day-stage2`. These support clear outlined targets, persistent completed work and brief local feedback. They are observations from the phone, separate from our original game art.

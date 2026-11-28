@@ -61,3 +61,7 @@ Production 2D children's animal-park game decoration sprite atlas. Landscape can
 ## Scene consistency follow-up
 
 `assets/animal-park/garden-wide.png` adapts the established garden to a wide camera with open lawn, low fence and sparse edge foliage. `habitats.png` contains matching outlined farm/jungle/pond props on true alpha; these replace the realistic barn, log placeholder and primitive pond in the Safari scene. Generated through the built-in image tool using the garden as style reference; original outputs retained in the Codex generated-images directory. Assets are copied into this repository and loaded locally. No reference-app artwork is shipped.
+
+The cooking follow-up adds a mint-handled transparent knife and a quieter mint-wall/honey-worktop kitchen. Full generation prompts and final file paths are recorded in [COOKING_ASSET_PROMPTS.md](COOKING_ASSET_PROMPTS.md). The food is clipped into moving pieces at runtime rather than replacing it with a flat success icon.
+
+The user approved the mint-wall, honey-worktop picnic kitchen direction. Preserve that palette, outlined props and quiet wall area. Portrait cooking allocates separate vertical zones for the recipe, dish, ingredient tray and main action; the dish scales to available height instead of overlapping neighbouring objects.
