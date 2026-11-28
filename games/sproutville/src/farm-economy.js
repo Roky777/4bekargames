@@ -1,0 +1,22 @@
+import {CROPS,newOrder,validSession} from './garden-state.js';
+export const BUILDINGS=[
+ {id:'well',name:'Water well',cost:24,art:'can',promise:'Free water for your plants'},
+ {id:'field2',name:'More farmland',cost:40,art:'place_farm_beds',promise:'Grow four crops per order'},
+ {id:'barn',name:'Cow barn',cost:65,art:'milk',promise:'Care for a cow. Deliver milk'},
+ {id:'truck',name:'Strong tractor',cost:75,art:'tractor',promise:'Carry bigger harvests over hills'},
+ {id:'field3',name:'Big vegetable field',cost:95,art:'place_farm_beds',promise:'Grow five crops per order'},
+ {id:'pond',name:'Duck pond',cost:110,art:'pond',promise:'Care for ducks. Deliver eggs'}
+];
+const count=(v,max=99999)=>Math.max(0,Math.min(max,Math.floor(Number(v)||0)));
+export function newFarm(){return{version:2,coins:10,deliveries:0,crops:{tomato:0,carrot:0,sunflower:0},seeds:{tomato:2,carrot:1,sunflower:1},water:6,feed:2,built:[],caredAt:{cow:-1,duck:-1},cargo:{milk:0,egg:0},lastPaid:-1,session:null,road:null};}
+export function normalizeFarm(raw){const p=newFarm();if(!raw||raw.version!==2)return p;for(const key of ['coins','deliveries','water','feed'])p[key]=count(raw[key]);for(const crop of Object.keys(CROPS)){p.seeds[crop]=count(raw.seeds?.[crop]);p.crops[crop]=count(raw.crops?.[crop]);}p.built=BUILDINGS.map(b=>b.id).filter(id=>raw.built?.includes(id));p.caredAt={cow:Number.isInteger(raw.caredAt?.cow)?raw.caredAt.cow:-1,duck:Number.isInteger(raw.caredAt?.duck)?raw.caredAt.duck:-1};p.cargo={milk:count(raw.cargo?.milk,3),egg:count(raw.cargo?.egg,3)};p.lastPaid=Number.isInteger(raw.lastPaid)?raw.lastPaid:-1;p.session=validSession(raw.session)&&!raw.session.completed?structuredClone(raw.session):null;return p;}
+export function unlockedCrop(p,id){return id==='tomato'||id==='carrot'&&p.deliveries>=2||id==='sunflower'&&p.deliveries>=4;}
+export function nextBuilding(p){return BUILDINGS.find(b=>!p.built.includes(b.id));}
+export function buyBuilding(p,id){const goal=nextBuilding(p);if(!goal||goal.id!==id||p.coins<goal.cost)return false;p.coins-=goal.cost;p.built.push(id);return true;}
+export function supplies(p){return[...Object.entries(CROPS).filter(([id])=>unlockedCrop(p,id)).map(([id,c])=>({id:'seed:'+id,name:({tomato:'Tomato',carrot:'Carrot',sunflower:'Sunflower'}[id])+' seeds',art:'seed-packet',crop:id,cost:4,quantity:1,stock:p.seeds[id]})),...(!p.built.includes('well')?[{id:'water',name:'Refill water',art:'can',cost:2,quantity:6,stock:p.water}]:[]),...(p.built.includes('barn')?[{id:'feed',name:'Animal feed',art:'wheat',cost:3,quantity:3,stock:p.feed}]:[])];}
+export function buySupply(p,id){const item=supplies(p).find(v=>v.id===id);if(!item||p.coins<item.cost)return false;p.coins-=item.cost;if(item.crop)p.seeds[item.crop]++;else p[item.id]+=item.quantity;return true;}
+export function startFarmOrder(p,crop){if(p.session&&!p.session.completed)return{ok:true,session:p.session,resume:true};if(!unlockedCrop(p,crop))return{ok:false,reason:'locked'};if(p.seeds[crop]<1)return{ok:false,reason:'seed:'+crop};if(!p.built.includes('well')&&p.water<3)return{ok:false,reason:'water'};p.seeds[crop]--;if(!p.built.includes('well'))p.water-=3;const order=newOrder(p.deliveries,crop);const count=crop==='sunflower'?3:p.built.includes('field3')?5:p.built.includes('field2')?4:3;order.harvest=Array.from({length:count},(_,id)=>({id,picked:false}));p.session=order;return{ok:true,session:order};}
+export function settleDelivery(p,order,hits=0,roadCoins=0){if(!order.completed||order.phase!=='done'||order.number<=p.lastPaid)return null;const cropPay=order.harvest.length*6,drivingBonus=(hits===0?5:hits<=2?3:0)+Math.min(6,count(roadCoins)),animalPay=p.cargo.milk*8+p.cargo.egg*6,earned=cropPay+drivingBonus+animalPay;p.coins+=earned;p.deliveries++;p.crops[order.crop]++;p.lastPaid=order.number;p.session=null;p.road=null;p.cargo={milk:0,egg:0};return{earned,cropPay,drivingBonus,animalPay,hits};}
+export function canCare(p,animal){return(animal==='cow'?p.built.includes('barn'):animal==='duck'&&p.built.includes('pond'))&&p.caredAt[animal]!==p.deliveries;}
+export function finishCare(p,animal){if(!canCare(p,animal)||p.feed<1)return false;p.feed--;p.caredAt[animal]=p.deliveries;p.cargo[animal==='cow'?'milk':'egg']++;return true;}
+export function farmGoal(p){const b=nextBuilding(p);if(b)return{...b,ready:p.coins>=b.cost};return{name:'Your happy farm',promise:'Grow, care and explore new village routes',ready:false};}

@@ -15,7 +15,7 @@ for(const game of GAMES){
   }
   for(const id of [game.background,...game.characters])if(!assets[id])throw Error(`Missing cover art: ${id}`);
   const html=await readFile(resolve(folder,'index.html'),'utf8');
-  if(!html.includes('../../shared/boot.js'))throw Error(`Standalone boot missing: ${game.id}`);
+  if(!html.includes(game.id==='sproutville'?'./garden.js':'../../shared/boot.js'))throw Error(`Standalone boot missing: ${game.id}`);
 }
 const paths=(await walk(root)).filter(path=>['.js','.mjs','.html','.css'].includes(extname(path))&&!path.includes('/assets/vendor/'));
 for(const path of paths){

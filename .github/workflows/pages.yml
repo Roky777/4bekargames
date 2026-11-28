@@ -23,9 +23,11 @@ jobs:
           node-version: '24'
       - run: npm test
       - run: npm run check
+      - run: npm run package:sproutville
       - name: Prepare public files
         run: |
-          mkdir _site
+          mkdir -p _site/downloads
+          cp dist/sproutville.zip _site/downloads/
           cp index.html play.html hub.css hub.js play.js .nojekyll _site/
           cp -R assets shared games _site/
           find _site/games -type d -name tests -prune -exec rm -rf '{}' +

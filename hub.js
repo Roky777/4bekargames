@@ -11,7 +11,7 @@ function atlasObject(ctx,image,id,x,y,width,height){const [sx,sy,sw,sh]=ITEM_FRA
 for (const game of GAMES) {
   const link = document.createElement('a');
   link.className = `game-card ${game.color}`;
-  link.href = `./play.html?game=${game.id}`;
+  link.href = game.id==='sproutville'?'./games/sproutville/index.html':`./play.html?game=${game.id}`;
   link.setAttribute('aria-label', `Play ${game.name}`);
   const art = document.createElement('div'); art.className = 'card-art'; art.setAttribute('aria-hidden','true');
   const copy = document.createElement('div'); copy.className = 'card-content';

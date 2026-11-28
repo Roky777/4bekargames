@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test games/*/tests/*.mjs tests/*.mjs",
     "check": "node scripts/check-site.mjs",
-    "start": "python3 -m http.server 5173"
+    "start": "python3 -m http.server 5173",
+    "package:sproutville": "node scripts/package-sproutville.mjs"
   }
 }

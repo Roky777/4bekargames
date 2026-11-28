@@ -1,3 +1,9 @@
+# Current public game
+
+The public entry is now the independent persistent farming and village-driving game in `garden.js`, `garden.css` and `src/garden-state.js`. See [STANDALONE.md](STANDALONE.md) for gameplay and hosting. Run `npm run package:sproutville` from the repository root to build a separate upload folder and ZIP. The previous activity engine below is retained as development history and is not reachable from the public entry or included in the export.
+
+---
+
 > Current child flow: tap Play once; activities follow automatically. Pause holds the game. Normal play has no choosing menus or Next buttons. See [NAVIGATION_NOTES.md](NAVIGATION_NOTES.md).
 
 # Sproutville: Plant & Farm Lab

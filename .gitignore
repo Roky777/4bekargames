@@ -7,3 +7,6 @@ test-results/
 
 # Local reference-app captures; never deployed as game assets.
 reference-research/
+
+# Standalone game packages are generated for upload.
+dist/

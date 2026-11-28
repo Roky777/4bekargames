@@ -1,0 +1,16 @@
+// Sproutville's public game has one complete, resumable grow-to-delivery loop.
+export const CROPS={
+ tomato:{name:'Tomatoes',food:'tomato',seed:'apple-seed',base:0,verb:'Pick the ripe tomatoes',color:'#ef5545'},
+ carrot:{name:'Carrots',food:'carrot',seed:null,base:1,verb:'Pull each carrot up',color:'#f49439'},
+ sunflower:{name:'Sunflowers',food:'sunflower-head',seed:'sunflower-seed',base:2,verb:'Pick the golden flower heads',color:'#ffce45'}
+};
+export const STEPS=['dig','sow','water','weed','sun','harvest','drive','done'];
+export function cleanSave(raw={}){return{deliveries:Math.max(0,Math.min(9999,Math.floor(Number(raw.deliveries)||0))),crops:Object.fromEntries(Object.keys(CROPS).map(id=>[id,Math.max(0,Math.min(9999,Math.floor(Number(raw.crops?.[id])||0)))])),session:validSession(raw.session)?structuredClone(raw.session):null};}
+export function newOrder(deliveries=0,crop){const species=crop&&CROPS[crop]?crop:Object.keys(CROPS)[deliveries%3];const count=species==='sunflower'?3:deliveries<3?3:deliveries<9?4:5;return{number:deliveries,crop:species,phase:'dig',plots:Array.from({length:3},()=>({dug:false,sown:false,water:0})),weeds:[false,false,false],sun:0,harvest:Array.from({length:count},(_,id)=>({id,picked:false})),route:0,completed:false};}
+export function validSession(s){return s&&CROPS[s.crop]&&STEPS.includes(s.phase)&&Array.isArray(s.plots)&&s.plots.length===3&&s.plots.every(p=>typeof p.dug==='boolean'&&typeof p.sown==='boolean'&&Number.isFinite(p.water)&&p.water>=0&&p.water<=1)&&Array.isArray(s.weeds)&&s.weeds.length===3&&s.weeds.every(v=>typeof v==='boolean')&&Array.isArray(s.harvest)&&s.harvest.length>=3&&s.harvest.length<=5&&s.harvest.every((v,i)=>v.id===i&&typeof v.picked==='boolean')&&Number.isInteger(s.route)&&s.route>=0&&s.route<=6&&typeof s.completed==='boolean'&&Number.isFinite(s.sun)&&s.sun>=0&&s.sun<=1;}
+export function workPlot(s,id,tool,amount=1){const p=s.plots[id];if(!p)return false;if(s.phase==='dig'&&tool==='spade'&&!p.dug){p.dug=true;if(s.plots.every(p=>p.dug))s.phase='sow';return true;}if(s.phase==='sow'&&tool==='packet'&&!p.sown){p.sown=true;if(s.plots.every(p=>p.sown))s.phase='water';return true;}if(s.phase==='water'&&tool==='can'&&p.water<1){p.water=Math.min(1,p.water+Math.max(0,Math.min(1,amount)));if(s.plots.every(p=>p.water>=1))s.phase='weed';return true;}return false;}
+export function pullWeed(s,id,distance){if(s.phase!=='weed'||!Number.isInteger(id)||id<0||id>2||s.weeds[id]||distance<55)return false;s.weeds[id]=true;if(s.weeds.every(Boolean))s.phase='sun';return true;}
+export function clearCloud(s,distance){if(s.phase!=='sun'||distance<100)return false;s.sun=1;s.phase='harvest';return true;}
+export function packCrop(s,id){if(s.phase!=='harvest')return false;const item=s.harvest.find(v=>v.id===id);if(!item||item.picked)return false;item.picked=true;if(s.harvest.every(v=>v.picked))s.phase='drive';return true;}
+export function driveTo(s,checkpoint){if(s.phase!=='drive'||checkpoint!==s.route+1||checkpoint>6)return false;s.route=checkpoint;if(checkpoint===6){s.phase='done';s.completed=true;}return true;}
+export function finishOrder(raw,s){const save=cleanSave(raw);if(s.phase!=='done'||!s.completed||save.deliveries>(s.number||0))return save;save.deliveries++;save.crops[s.crop]++;save.session={...structuredClone(s),completed:true};return save;}
