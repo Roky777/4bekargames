@@ -22,7 +22,7 @@ for(const path of paths){
   const source=await readFile(path,'utf8');
   if(['.js','.mjs'].includes(extname(path))){
     const result=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});if(result.status!==0)throw Error(result.stderr);
-    for(const match of source.matchAll(/(?:from\s*|import\s*)['"](\.[^'"]+)['"]/g))if(!await exists(resolve(dirname(path),match[1])))throw Error(`Broken import ${relative(root,path)} -> ${match[1]}`);
+    for(const match of source.matchAll(/(?:from\s*|import\s*)['"](\.[^'"]+)['"]/g))if(!await exists(resolve(dirname(path),match[1].split(/[?#]/)[0])))throw Error(`Broken import ${relative(root,path)} -> ${match[1]}`);
   }
   if(extname(path)==='.html')for(const match of source.matchAll(/(?:src|href)="(\.[^"?#]+)(?:[?#][^"]*)?"/g))if(!await exists(resolve(dirname(path),match[1]))&&match[1]!== './')throw Error(`Broken page reference ${relative(root,path)} -> ${match[1]}`);
 }

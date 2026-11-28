@@ -3,7 +3,7 @@
 Four independent browser games for children, hosted together on GitHub Pages.
 
 - **Animal Mayhem / Little Wild World:** feeding, mud scrubbing, nest building, drumming, gardening, duck paddling, frog hopping, and pond cleanup.
-- **Sproutville:** A fenced farm with an early helper, crop stock, pictured customer orders, landscape deliveries and adjoining land purchases. Workers grow in place; later areas add animals, feed-making, soup and an orchard. The current public source and standalone flow are documented in games/sproutville/STANDALONE.md and docs/SPROUTVILLE_FARM_WORLD.md.
+- **Sproutville:** The first connected farm section: a neighbour visits, the child plants/waters on the land, a helper continues tending, hay feeds the cow, produce and milk fill the same basket, and the tractor delivers it. Return payment builds the adjoining field in view. See games/sproutville/STANDALONE.md and docs/CONNECTED_FARM_FIRST_SECTION.md for scope, inputs and save migration.
 - **Clock & Calendar Town:** picture sequences, clocks, weekdays, months, and train puzzles.
 - **My Little World:** senses, handwashing, lunchbox puzzles, and healthy routines.
 

@@ -1,5 +1,30 @@
 # Original Sproutville asset provenance
 
+## Connected first farm section
+
+Mode: built-in image generation and editing. Selected PNGs are saved under assets/ and included in the standalone export. The visitor poses were edited from the original neighbour identity so that a single separately rendered basket can carry the actual requested food. The initial character sheet is used for its basket, hay trough and rooted-plant cutaway. Sprite bounds are measured from alpha and stored in assets/sprite-bounds.json; no world object is substituted with a code-drawn model.
+
+### assets/connected-neighbour.png
+
+Use case: illustration-story. Asset type: one transparent PNG sprite atlas for an original polished child-friendly farm game, consistent with cute terracotta-roof farmhouse, lime green grass and a farmer in blue overalls. Warm thick dark-brown outlines, clean cheerful saturated colors, restrained soft highlights, gentle elevated FRONT view. SIX subjects in regular THREE COLUMNS by TWO ROWS, equal cells with generous fully transparent gutters, no overlap, whole subjects fully visible. Top row: LEFT friendly adult woman neighbour with brown skin, curly black hair, yellow cardigan and teal skirt, full-body, standing and holding an EMPTY small wicker picnic basket; MIDDLE the exact same woman and clothing, full-body, smiling and holding a basket containing tomatoes, carrots and one milk bottle; RIGHT the exact same woman walking to the right, happily carrying that full basket, full body. Bottom row: LEFT one large EMPTY wicker picnic basket with open visible interior, thick front rim and upright handle, no contents; MIDDLE one simple low wooden cow feeding trough with a loose pile of golden hay, no grain, no animal; RIGHT a clear cartoon cross-section of rich brown soil beneath ONE little tomato seedling: green stem and two leaves above soil surface, white branching roots growing DOWN through dark brown earth below, a tiny seed husk attached, all one connected sprite. No faces on the plant. Match botanical structure, no lettering. Every subject isolated on genuine alpha=0 transparent empty background, no haze, no paper background, no grid lines, no UI, no text, no labels. Cohesive premium children's game cartoon art, not a photograph, not watercolor.
+
+### assets/connected-hay.png
+
+Use case: illustration-story. Asset type: one transparent PNG hay feed sprite for a cheerful children's farm game. ONE small loose bundle of golden dried grass hay tied lightly with a simple brown twine, some long grass strands visible at both ends, appropriate food for a cow. Thick warm dark-brown cartoon outlines, bright clean golden yellows, soft restrained highlights, matching a cute terracotta-roof farmhouse and blue-overall farmer. Gentle elevated FRONT view. Fully visible isolated object, ample clear transparent margin, genuine alpha=0 transparent background, no grain kernels, no feed bag, no vegetables, no animals, no ground patch, no text, no face, no backdrop, no haze.
+
+### assets/connected-farm-ground.png
+
+Edit target: provided portrait cartoon farm ground. Keep the exact same viewpoint, image dimensions, colors, lighting, sky, upper growing plot, dirt paths, fences and gate. Change ONLY the LOWER of the two large brown tilled plots: replace that lower brown earth rectangle with continuous clean green grass matching the surrounding lawn. No soil, furrows or border remain in the lower area. Preserve the upper brown planting plot exactly. Keep every path and all fences in their exact positions. Add no objects, buildings, characters, signs or text. This empty lower grassy area will become new farmland during gameplay. Seamless professional cartoon ground, no patch edges.
+
+### assets/connected-visitor.png
+
+Edit reference: use the woman in the TOP LEFT of the provided farm character atlas as the exact identity/style reference. Produce a NEW transparent PNG TWO-COLUMN, ONE-ROW sprite sheet of that SAME woman, two isolated full-body poses with equal cells and generous gutters. Same brown skin, curly dark hair, yellow headband tied on top, yellow cardigan, cream blouse, teal skirt, brown boots, same face, same polished warm dark-brown outlines. LEFT: standing, smiling, both hands empty and held forward at waist height as if ready to hold a basket handle that the game will add separately. RIGHT: walking to the RIGHT, same friendly face and clothing, both hands EMPTY held forward near waist to support a separately rendered basket. IMPORTANT: do not draw any basket, food, bag, item, prop or ground in either pose. Two full bodies, feet and hands entirely visible, genuine alpha=0 transparent empty background with no colored halo, no text, no gridlines, no other characters or scenes. Preserve the exact established character design; create these two empty-handed game poses only.
+
+### assets/connected-planting.png
+
+Use case: illustration-story. Asset type: one transparent PNG two-column one-row sprite sheet for a polished children's farm game. TWO separate simple subjects with generous transparent gutters and equal cells. LEFT: one small shallow planting hole in rich brown farmland, viewed from gently above, a low flat horizontal oval indentation with a dark interior and a little soft loose soil rim. It is a shallow depression in the ground, NOT a mound, NOT a pyramid, NOT a pile, no plant, no container. RIGHT: one single pale creamy golden tomato seed, flat small oval teardrop shape with a subtle pointed end and light fuzzy edge, gently shaded, no face. Warm dark-brown cartoon outlines, clean simple shapes, cheerful consistent cartoon farming art. Both fully visible, genuine alpha=0 transparent background outside each object. No backdrop, no ground rectangle, no text, no labels, no frame, no extra objects. These tiny sprites will be placed on an existing brown tilled field.
+
+
 
 ## Farm world and the subsequent land-layout correction
 
