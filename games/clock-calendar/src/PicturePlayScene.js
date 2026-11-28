@@ -1,5 +1,5 @@
-import{navigationRoute}from './navigationLogic.js';
-import{getNavigation,rememberNavigation,completeNavigation}from './gameStore.js';
+import{navigationRoute,nextStoryDay}from './navigationLogic.js';
+import{getNavigation,rememberNavigation,completeNavigation,getStoryVisits,recordStoryVisit}from './gameStore.js';
 import {ClockComponent} from './ClockComponent.js';
 import {getPictureRounds,getStoryRound,shufflePictures,answerIsCorrect,minuteSteps,DAYS} from './pictureLogic.js';
 import {buildMonthGrid} from './calendarLogic.js';
@@ -14,10 +14,10 @@ const PLACE_TITLES={home:'Home',tower:'Clock Tower',school:'School',bakery:"Coco
 const PHRASES={sort:'Put the picture with the sun or the moon.',order:'Put the pictures in story order.',gap:'Which picture goes in the empty space?',matchClock:'Find the clocks that look the same.',setClock:'Move the hands to match the little clock.',week:'Put the days on the train, in order.',months:'Put the months in order.',date:'Find the date on the calendar.',schedule:'Put each activity by its matching clock.',timer:'Count the five-minute turns. Choose the matching timer.',bakeClock:'Set the oven clock. Then tap the cupcake.',dayParts:'Put each picture in its part of the day.'};
 export class PicturePlayScene extends Phaser.Scene{
  constructor(){super('PicturePlay');}
- init(data={}){this.place=data.place||'home';this.level=data.level||data.config?.activityLevel||1;this.config=data.config||{};this.mode=data.mode||'play';this.story=data.story||null;this.roundIndex=Math.max(0,Math.min(2,Number(data.resumeRound)||0));this.mistakes=0;}
+ init(data={}){this.continuing=false;this.place=data.place||'home';this.level=data.level||data.config?.activityLevel||1;this.config=data.config||{};this.mode=data.mode||'play';this.story=data.story||null;this.roundIndex=Math.max(0,Math.min(2,Number(data.resumeRound)||0));this.mistakes=0;}
  preload(){preloadUiAssets(this);for(const[id,assetId]of [['ticky','ticky_pop'],['chef_coco','coco_pop']]){if(this.textures.exists(id))continue;const a=window.lib?.getAsset?.(assetId);if(a?.url)this.load.image(id,a.url);}}
  create(){
-  this.rounds=this.story?[getStoryRound(this.story.day,this.story.step)]:getPictureRounds(this.place,this.level);
+  this.rounds=this.story?[getStoryRound(this.story.day,this.story.step,getStoryVisits()[this.story.day]||0)]:getPictureRounds(this.place,this.level);
   const bg={home:'home_bg',tower:'tower_bg',school:'school_bg',bakery:'bakery_bg'}[this.place];this.add.image(360,640,bg).setDisplaySize(720,1280);
   makeMapButton(this,this.config,this.mode);makeSoundToggleButton(this,this.mode);
   this.hintButton=iconButton(this,546,58,null,()=>this.hint(true),{size:104,kind:'help'});
@@ -40,7 +40,7 @@ export class PicturePlayScene extends Phaser.Scene{
   this.hintTimer=this.time.delayedCall(12000,()=>{if(this.phase==='play')this.hint(false);});
   this.time.delayedCall(700,()=>{if(this.phase==='play')this.hint(false);});
  }
- goalCaption(caption){panel(this,360,185,630,78,this.layer);const label=text(this,caption,360,185,27,'#35566a',this.layer);label.setWordWrapWidth(590);}
+ goalCaption(caption){panel(this,360,185,630,78,this.layer);const label=text(this,caption,360,185,36,'#35566a',this.layer);label.setWordWrapWidth(590);}
  feedback(ok,target){if(ok){sfx.pop();this.guide?.landReact(true);if(target)popSparkles(this,target.x,target.y,5);}else{sfx.boop();this.guide?.landReact(false);}}
  fail(object){if(this.busy||this.phase!=='play')return;this.mistakes++;this.questionMistakes++;this.feedback(false);if(object)this.tweens.add({targets:object,angle:{from:-3,to:3},duration:70,yoyo:true,repeat:1,onComplete:()=>object.setAngle(0)});if(this.questionMistakes>=2)this.hint(false);}
  success(){if(this.busy)return;this.busy=true;this.phase='celebrate';this.feedback(true,{x:360,y:620});say('Well done!');this.time.delayedCall(850,()=>{this.roundIndex++;this.beginRound();});}
@@ -95,7 +95,7 @@ export class PicturePlayScene extends Phaser.Scene{
    const pos=trayPositions[i],card=this.tile(pos.x,pos.y,w,h,def);
    if(q.kind==='matchClock')miniClock(this,0,0,64,def.time,card);
    else if(q.kind==='week')numberedToken(this,0,-5,def.number,def.caption,card,106);
-   else if(q.kind==='months'){picture(this,'symbol_calendar',0,-12,112,120,card);text(this,def.number,0,-2,37,'#246279',card);text(this,def.caption,0,59,15,'#3e6070',card);}
+   else if(q.kind==='months'){picture(this,'symbol_calendar',0,-12,112,120,card);text(this,def.number,0,-2,37,'#246279',card);text(this,def.caption,0,59,23,'#3e6070',card);}
    else if(q.kind==='schedule'){picture(this,def.image,0,-45,90,88,card);miniClock(this,0,52,43,def.time,card);}
    else picture(this,def.image,0,0,w*.80,h*.78,card);
    card.answer=q.kind==='dayParts'?def.target:q.kind==='matchClock'?String(def.time):def.id;this.draggable(card);
@@ -134,16 +134,16 @@ export class PicturePlayScene extends Phaser.Scene{
  decorate(){
   this.layer.destroy(true);this.layer=this.add.container(0,0).setDepth(15);this.cards=[];this.targets=[];this.clock=null;this.phase='rewardEnter';this.busy=false;this.toppingCount=0;this.time.delayedCall(140,()=>{if(this.phase==='rewardEnter')this.phase='decorate';});
   this.cupcake=this.add.container(360,635);this.layer.add(this.cupcake);picture(this,'cupcake',0,0,280,340,this.cupcake);tick(this,450,270,60,this.layer);say('Perfect timing! Decorate your cupcake.');
-  ['candy_flower','blueberries','sugar_stars'].forEach((id,i)=>{const b=iconButton(this,190+i*170,955,id,()=>{if(this.phase!=='decorate'||this.toppingCount>=6)return;const spots=[[-52,-43],[48,-51],[-20,-77],[26,-81],[-60,-9],[62,-14]],pos=spots[this.toppingCount++];const topping=picture(this,id,pos[0],pos[1],49,49,this.cupcake);topping.setAngle((this.toppingCount%2?1:-1)*10);sfx.pop();this.decorateExit?.remove();this.decorateExit=this.time.delayedCall(1800,()=>this.advanceDecoration());this.tweens.add({targets:this.cupcake,scale:1.04,duration:140,yoyo:true});},{size:118,parent:this.layer});b.toppingId=id;});
-  this.decorateExit=this.time.delayedCall(6500,()=>this.advanceDecoration());this.time.delayedCall(800,()=>{if(this.phase==='decorate')this.hint(false);});
+  ['candy_flower','blueberries','sugar_stars'].forEach((id,i)=>{const b=iconButton(this,190+i*170,955,id,()=>{if(this.phase!=='decorate'||this.toppingCount>=6)return;const spots=[[-52,-43],[48,-51],[-20,-77],[26,-81],[-60,-9],[62,-14]],pos=spots[this.toppingCount++];const topping=picture(this,id,pos[0],pos[1],49,49,this.cupcake);topping.setAngle((this.toppingCount%2?1:-1)*10);sfx.pop();this.decorateExit?.remove();this.tweens.add({targets:this.cupcake,scale:1.04,duration:140,yoyo:true});},{size:118,parent:this.layer});b.toppingId=id;});
+  iconButton(this,580,1135,null,()=>this.advanceDecoration(),{size:120,parent:this.layer,kind:'next'});text(this,'Deliver!',365,1135,36,'#287864',this.layer);this.time.delayedCall(800,()=>{if(this.phase==='decorate')this.hint(false);});
  }
  advanceDecoration(){if(this.phase!=='decorate'&&this.phase!=='rewardEnter')return;this.decorateExit?.remove();this.roundIndex++;this.beginRound();}
  finish(){
   this.phase='finished';this.busy=true;this.hintTimer?.remove();this.hintButton.setVisible(true);this.guide?.happy();recordRoundOutcome(this.mistakes);earnStars(this.place,this.mistakes===0?3:this.mistakes<3?2:1);
   if(this.story&&this.story.step<2){this.time.delayedCall(650,()=>transitionTo(this,'PicturePlay',{place:['home','tower','school'][this.story.step+1],level:1,story:{...this.story,step:this.story.step+1},config:this.config,mode:this.mode},'clouds'));return;}
   if(!this.story&&this.mode!=='edit')completeNavigation(this.place+':'+this.level);
-  if(this.story){earnSticker(MY_DAYS[this.story.day].id);if(this.mode!=='edit')completeNavigation('day:'+this.story.day);}
+  if(this.story){earnSticker(MY_DAYS[this.story.day].id);if(this.mode!=='edit'){recordStoryVisit(this.story.day);completeNavigation('day:'+this.story.day);}}
   this.progress.setVisible(false);const icon=this.story?['routine_school','day_sun','cupcake'][this.story.day]:{home:'routine_school',tower:'ticky',school:'ui_train_engine',bakery:'cupcake'}[this.place];picture(this,icon,360,590,290,320,this.layer);tick(this,360,820,75,this.layer);text(this,'Well done!',360,925,32,'#285e6b',this.layer);say(this.story?'You finished your day. Well done!':'Well done! You did it!');
-  if(this.mode!=='edit')this.time.delayedCall(2400,()=>{const route=navigationRoute(getNavigation(),this.config,this.mode);transitionTo(this,route.scene,route.data);});
+  if(this.mode!=='edit'){const next=panel(this,360,1100,360,100,this.layer);text(this,this.story?'Next day ▶':'Keep playing ▶',0,0,36,'#287864',next);next.setSize(360,100).setInteractive({useHandCursor:true}).on('pointerdown',()=>{if(this.continuing)return;this.continuing=true;const route=navigationRoute(getNavigation(),this.config,this.mode,this.story?'day:'+nextStoryDay(getStoryVisits()):undefined);transitionTo(this,route.scene,route.data);});}
  }
 }

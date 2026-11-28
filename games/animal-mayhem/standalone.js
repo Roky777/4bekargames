@@ -1,3 +1,4 @@
+import {speakChild} from '../../shared/childVoice.js';
 import { PLAY_WORLDS, createPlayState, playAction, nextPlay } from './src/logic/sandboxLogic.js';
 import { backdrop, animal, food, tree, oval, box, line, polygon, text, INK } from './src/parkArt.js';
 import { sfx, setSfxVolume } from './src/audio/sfx.js';
@@ -28,7 +29,7 @@ export class AnimalPlayground{
     this.setMuted(Boolean(window.__GAME_MUTED));
   }
   button(label,fn,cls){const b=node('button',cls,label);b.type='button';b.addEventListener('click',fn);return b;}
-  announce(message){this.live.textContent=message;}
+  announce(message){this.live.textContent=message;if(message===this.task?.cue&&this.audioStarted&&!this.muted)speakChild(message);}
   save(){window.lib.saveUserGameState({...this.rootState,cartoonPlayV1:this.state}).catch(()=>{});}
   setMuted(value){this.muted=Boolean(value);setSfxVolume(this.muted?0:.4);if(this.muted){this.voiceAudio?.pause();this.music?.pause();window.speechSynthesis?.cancel();}else if(this.audioStarted)this.music?.play().catch(()=>{});}
   unlock(){this.lastInteraction=this.time;sfx.unlock();if(this.audioStarted)return;this.audioStarted=true;this.startMusic();}

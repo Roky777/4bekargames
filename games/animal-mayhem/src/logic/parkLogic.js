@@ -6,8 +6,9 @@ const bounded=(n,max)=>Math.max(0,Math.min(max,Math.trunc(Number(n)||0)));
 export function normalizePark(raw={}){
  raw=raw&&typeof raw==='object'?raw:{};
  const medals={};for(const[k,v]of Object.entries(raw.medals||{}))if(/^\d+$/.test(k)&&Number(k)<72){const medal=bounded(v,3);if(medal)medals[k]=medal;}
+ const safariMedals={};for(const[k,v]of Object.entries(raw.safariMedals||{}))if(/^\d+$/.test(k)&&Number(k)<10000&&Number(v)>0)safariMedals[k]=bounded(v,3);
  const owned=[...new Set((Array.isArray(raw.owned)?raw.owned:[]).filter(id=>DECOR.some(d=>d.id===id)))];
- return {coins:bounded(raw.coins,999999),medals,owned,placed:Array.from({length:6},(_,i)=>owned.includes(raw.placed?.[i])?raw.placed[i]:null),pets:PETS.slice(0,Math.min(9,1+Math.floor(Object.keys(medals).length/3))),session:raw.session&&Number.isInteger(raw.session.id)&&raw.session.id>=0&&raw.session.id<72?{id:raw.session.id,round:bounded(raw.session.round,4),done:[...new Set((Array.isArray(raw.session.done)?raw.session.done:[]).filter(i=>[0,1,2].includes(i)))],flubs:bounded(raw.session.flubs,999)}:null,visits:bounded(raw.visits,999999)};
+ return {coins:bounded(raw.coins,999999),medals,safariMedals,owned,placed:Array.from({length:6},(_,i)=>owned.includes(raw.placed?.[i])?raw.placed[i]:null),pets:PETS.slice(0,Math.min(9,1+Math.floor((Object.keys(medals).length+Object.keys(safariMedals).length)/3))),session:raw.session&&Number.isInteger(raw.session.id)&&raw.session.id>=0&&raw.session.id<72?{id:raw.session.id,round:bounded(raw.session.round,4),done:[...new Set((Array.isArray(raw.session.done)?raw.session.done:[]).filter(i=>[0,1,2].includes(i)))],flubs:bounded(raw.session.flubs,999)}:null,visits:bounded(raw.visits,999999)};
 }
 export function unlockedMission(park){const p=normalizePark(park);for(let i=0;i<72;i++)if(!p.medals[i])return i;return 71;}
 export function mission(id,visit=0){
@@ -19,3 +20,5 @@ export function awardMission(park,id,stars=3){if(!Number.isInteger(id)||id<0||id
 export function buyDecoration(park,id){const p=normalizePark(park),d=DECOR.find(d=>d.id===id);if(!d||p.owned.includes(id)||p.coins<d.cost)return p;p.coins-=d.cost;p.owned.push(id);return p;}
 export function placeDecoration(park,id,slot){const p=normalizePark(park);if(p.owned.includes(id)&&Number.isInteger(slot)&&slot>=0&&slot<6)p.placed[slot]=id;return p;}
 export function rhythmPattern(id,round,length){let seed=(id+1)*997+(round+1)*67;return Array.from({length},()=>{seed=(seed*1664525+1013904223)>>>0;return seed%3;});}
+
+export function awardSafariTrip(park,level,stars=3){const p=normalizePark(park);if(!Number.isInteger(level)||level<0||level>9999)return p;const first=!p.safariMedals[level];p.safariMedals[level]=Math.max(p.safariMedals[level]||0,bounded(stars,3)||1);p.coins+=first?20:10;return normalizePark(p);}

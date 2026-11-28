@@ -1,0 +1,59 @@
+# Four independent games — implementation checklist
+
+The supplied W05–W08 image is the product specification. The website is only a launcher; no shared currency, shared story, or cross-game unlocks.
+
+| Game | Required play loop | Scene direction | Grade 1 | Grade 2 | Grade 3 |
+| --- | --- | --- | --- | --- | --- |
+| Clock & Calendar Town | Sequence routine → set clock → finish schedule | Homes, clock tower, school calendar | Morning/night, routine order, days | Days/months, hour/half-hour, dates | Five-minute times, duration, timetables |
+| Animal Safari / Animal Mayhem | Hear clue → find animal → take it to its habitat | Farm, jungle, pond park | Farm/wild animals, sounds, homes, birds | Habitats, food, birds/insects | Behaviour, nests, simple food relationships |
+| Body & Healthy Habits / My Little World | Identify body → choose healthy action → practise routine | Child, lunchbox, classroom/home | Body, senses, handwashing, safe choices | Food groups, hygiene, exercise, feelings, safety | Balanced meals, sleep/exercise, hygiene, personal safety |
+| Plant & Farm Lab / Sproutville | Plant → nurture → observe → harvest | Seed tray, beds, crop field | Seeds, roots/leaves, water/light | Germination, grains/pulses, tools, crop sources | Growth, plant uses, farming/care |
+
+## Acceptance conditions
+
+- Child performs actions inside a scene. No question-and-answer screen as the main loop.
+- One large immediate instruction, a picture/gesture demonstration, and replayable spoken help.
+- Errors produce useful scene feedback and allow another attempt without losing earned progress.
+- Every round has a visible purpose and outcome. Difficulty changes the action, rather than only increasing a counter.
+- Menus use each game's own art; existing Clock and Sproutville drawing quality is the baseline.
+- Objects share line weight, lighting, ground plane, scale, and colour treatment with their background.
+- Portrait and landscape must be checked on actual devices. No stretched portrait background on a wide playfield.
+- Clear completion and child-controlled continuation; saved progress and replay variation.
+- Commercial reference-app quality is a comparison target, not a claim of parity before review and testing.
+
+## Reference inspection status
+
+REA 6.10.1 was installed under /private/tmp/rea-reference-tools using the official npm package, with a matching temporary Node runtime. No permanent Codex MCP configuration was changed.
+
+REA's Android device guide requires a caller-supplied ADB connection. The phone was observed connected as a Vivo V2222. Package discovery found com.internetdesignzone.nurseryrhymes (KidloLand candidate) and com.uspdigital.applesbananas (Apples & Bananas). Package-name matching alone does not verify the displayed app identity.
+
+The reconnected phone was used to inspect both installed apps. KidloLand's main cards and Animal Kingdom scene were observed: broad coloured areas, large outlined animal illustrations, illustrated scene choices, sparse labels and little background clutter. Its selected Animals content opened a subscription offer; deep gameplay in that branch remains unobserved.
+
+Apples & Bananas was observed in its home library, Games library and Sorting filter. The featured Fruit Connect game was available and downloaded through its normal game launcher. Its first play screen showed an animated hand drawing a connection, a short instruction, a small fruit board and a pictured target. A direct swipe removed matching fruit; the move budget changed from 10 to 9. The next observed level used a larger five-by-five board with an additional food type and pictured collection targets. This establishes gesture demonstration, direct manipulation, board reaction and increasing search complexity. It does not establish its full progression, retention, child usability, audio timing or every locked activity's mechanics.
+
+The installed reference APK sets were acquired into /private/tmp for private package inspection. No reference code or artwork is included in the repository or deployed site. The browser game changes use original/local assets. A temporary ADB reverse mapping for the local 5173 preview was created; it exposes only the development server to this USB-connected phone while active.
+
+KidloLand’s available restaurant game was also played through pan preparation, cooking, collecting three vegetables into a basket, tool selection and the chopping-board scene. A wrong liquid choice returned to the same step; dragging the three ingredients filled visible stars and advanced to the next physical task. The pan showed changing food and a timer. The cutting screen showed a dotted guide; one subsequent capture showed onion after tomato, but later test inputs did not visibly advance it, so the exact cut acceptance rule and full serving/completion loop remain unverified. These observations support contextual tool use, close-up work surfaces and visible state changes; they do not establish all of the reference’s mechanics.
+
+Apples & Bananas’ later featured shelf offered Time of the Day. Its opening activity used four large illustrated day-part pictures and matching outlines on a fridge inside a kitchen scene. The first drag result was not captured because the phone disconnected. Its completion and replay remain unobserved.
+
+Package inspection is separate static evidence: KidloLand’s GeneralGamesData contains named clock, animal-food, animal-home and plant-growth entries, and its level XML contains multiple layout records. These are configuration observations, not proof that all entries are available or playable. The REA package inventory is retained locally under parent evidence ev_548fe9eee1a5c6b3eb1714b8438385c6760db1bb9095516f48d26cfd617b1865. No package assets were reused.
+
+### Local evidence ledger
+
+- rea-kidlo-restaurant-cut-input: `ev_a474a5c179d597fb8370ce596cb5405b4529f1ce195328a008f00cc48a742c0c` (local chopping-board capture).
+- rea-kidlo-onion-cut: `ev_37f8bb019e599ef65b72a14485fcc20d3eb9727e43626ee5fc6b181f3549b605` (local follow-up; does not establish gesture acceptance).
+- rea-apples-time-entry: `ev_949237477b563f69a717de401fa967ddc086cc278952a6ab31ab2b4abc7e7960` (local day-part scene).
+- rea-kidloland-animals: `ev_dc4c3b9e954606a1a21a095239e13986a7ae83eeeb41806c2214303d8be88891` (local capture; not shipped with the games).
+- rea-kidloland-sounds: `ev_d097c2a097711c5e28ed6600262c6081e2561ab4edfe56dd43704208adab25df` (local capture; not shipped with the games).
+- rea-apples-games-loaded: `ev_d5555f05dcd5761d8be33b3be011ae6c4972a6d3049354fe47ea4eaede81c560` (local capture; not shipped with the games).
+- rea-apples-sorting: `ev_0f2b7880078e6cd2c3b6f3745520e2564c8fd30e9b134f9e0aa4f5366d53e1f7` (local capture; not shipped with the games).
+- rea-apples-fruit-ready: `ev_be2d98450fe75113107b42e5c6270b4d945972bfd308212360984cd5be69f924` (local capture; not shipped with the games).
+- rea-apples-fruit-move: `ev_d9546512ae26a436eb83372f770b0cf6bef77292c96725b0d7b6a918afffe1e1` (local capture; not shipped with the games).
+- rea-apples-fruit-chain: `ev_5162c8314e871016f8ded56b94eb561bb1bc32d51bd61f69f387d7d1281b02fd` (local capture; not shipped with the games).
+
+Source: https://github.com/morluto/rea/blob/main/docs/guides/android/adb-device-analysis.md
+
+## Remaining comparison coverage
+
+For each app, confirm its displayed identity; inspect the first menu, an animal activity, a growing/sorting activity, and a routine/clock activity when available. Record entry steps, visible objectives, touch target scale, demonstration, wrong-action feedback, animation/reaction timing, round variation, completion, and replay. Separate observed facts from proposed design changes. Do not infer runtime behaviour from filenames or package inventory.

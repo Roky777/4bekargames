@@ -4,3 +4,5 @@ export function mergeNavigation(a,b){const x=normalizeNavigation(a),y=normalizeN
 export function navigationRoute(progress,config={},mode='play',key){const n=normalizeNavigation(progress),e=PLAY_PATH.find(e=>e.key===(key||n.resume.key))||PLAY_PATH[0];const step=e.story&&e.key===n.resume.key?n.resume.round:0;return{scene:e.scene,data:{place:e.story?['home','tower','school'][step]:e.place,level:e.level,mission:e.mission,story:e.story?{...e.story,step}:null,config,mode,resumeRound:e.story?0:e.key===n.resume.key?n.resume.round:0}};}
 export function nextNavigation(progress,key,now=Date.now()){const n=normalizeNavigation(progress),i=PLAY_PATH.findIndex(e=>e.key===key);if(i<0)return n;return{completed:[...new Set([...n.completed,key])],resume:{key:PLAY_PATH[(i+1)%PLAY_PATH.length].key,round:0},updatedAt:now};}
 export function entryForPlace(progress,place){const n=normalizeNavigation(progress),choices=PLAY_PATH.filter(e=>e.place===place);return choices.find(e=>!n.completed.includes(e.key))||choices[0]||PLAY_PATH[0];}
+
+export function nextStoryDay(visits={}){return [0,1,2].reduce((best,day)=>(Number(visits[day])||0)<(Number(visits[best])||0)?day:best,0);}

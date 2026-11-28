@@ -174,7 +174,7 @@ export class ClockComponent extends Phaser.GameObjects.Container {
     this.hideGuide();
     this.snapTween?.stop();
     this.lastAngle = pointerAngle(dx, dy);
-    this.dragHand = this.pickHand(this.lastAngle, dist);
+    this.dragHand = this.preferredHand || this.pickHand(this.lastAngle, dist);
     const hand = this.dragHand === 'hour' ? this.hourHand : this.minuteHand;
     this.scene.tweens.add({ targets: hand, scale: 1.08, duration: 90 });
     this.lastStep = Math.floor(this.time / 5);

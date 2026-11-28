@@ -29,7 +29,7 @@ The GitHub Actions workflow tests the game logic, checks local assets/imports, a
 
 The dark website is a four-game launcher. Each game has its own illustrated activity menu, built from that game's background, props, colours, and typography. The player header's **Menu** button opens the current game's menu; **Games** returns to the website.
 
-- **Animal Mayhem:** Adventures, Balloon Buddies, and My Animal Park. The campaign has 72 missions using nine hands-on mechanics across three areas, with two to five waves per mission, snack requests, rhythm sequences, growing plants, scrubbing, and pond routes. Earn coins to place decorations, collect nine animal friends, and improve medals. Balloon Buddies provides a separate replayable popping loop.
+- **Animal Mayhem:** Animal Safari, Animal Care, and My Animal Park. The campaign has 72 missions using nine hands-on mechanics across three areas, with two to five waves per mission, snack requests, rhythm sequences, growing plants, scrubbing, and pond routes. Earn coins to place decorations, collect nine animal friends, and improve medals. Balloon Buddies provides a separate replayable popping loop.
 - **Sproutville:** Catch seeds, grow and care for plants, harvest, fill orders, or play Harvest Sorter. The new sorter shuffles balanced boards, gradually adds more objects, saves level progress and medals, and lets earned coins buy scene colours. Farming's existing garden, coins, decorations, and seed unlocks remain available.
 - **Clock & Calendar Town:** The menu opens story, clock, calendar, bakery, and illustrated train activities. Track Builders uses the existing train game's rotating rails, stations, delivery runs, saved boards, and replay seeds. The guided activity path remains available through Continue.
 - **My Little World:** Memory, handwashing, packing, routines, and the new Picnic Kitchen. In the kitchen, assemble food, bake pizza, slice it, and serve a party; levels unlock ingredients and cycle pizza, sandwich, and fruit-bowl play. The original adventure's replay path rotates through the least-played activities after its first completion.
@@ -41,3 +41,8 @@ Original games and generated assets were retrieved from the owner’s Astrocade 
 ## Credits
 
 Phaser 3.80.1 is distributed under the MIT license. Fredoka is distributed under the SIL Open Font License. Their license files are included in `assets/vendor/`.
+
+
+### Latest gameplay follow-up
+
+Animal Safari adds sound/food/behaviour clues, direct animal discovery, habitat delivery, animated arrival, saved trip progression and gradually larger search groups. Completed trips earn usable park coins and help unlock resident animals. Clock now offers a connected Plan my day journey and three-job clock practice with deliveries. My Little World offers a connected healthy-day journey. Sproutville puts growing first and gives harvest sorting a visible market delivery. Picnic recipes show and validate the required ingredients, keep additions visible and demonstrate cutting with a swipe guide. Clock story replays rotate between days, increase time precision and wait for the child to continue. All four games share Sproutville's established device-speech voice profile while retaining independent saves and menus. See docs/REQUIREMENTS_AND_REFERENCE_REVIEW.md for the supplied learning specification and the actual reference-app inspection coverage.

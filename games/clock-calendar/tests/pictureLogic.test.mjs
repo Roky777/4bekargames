@@ -15,6 +15,8 @@ assert.equal(getPictureRounds('home',2)[0].kind,'order');assert.equal(getPicture
 assert.equal(getPictureRounds('bakery',2)[0].kind,'timer');assert.ok(getPictureRounds('bakery',3).every(q=>q.target===(q.start+q.steps*5)%720));
 for(let day=0;day<3;day++){assert.equal(getStoryRound(day,0).kind,'order');assert.equal(getStoryRound(day,1).kind,'setClock');assert.equal(getStoryRound(day,2).kind,'dayParts');const schedule=getStoryRound(day,2);assert.deepEqual(schedule.items.map(v=>v.target),['morning','afternoon','night']);}
 assert.equal(getStoryRound(2,0).items.at(-1).image,'cupcake');
+for(let visit=0;visit<25;visit++){const clock=getStoryRound(0,1,visit);assert.ok(clock.target>=0&&clock.target<720);assert.equal(clock.target%5,0);assert.equal(clock.snap,visit===0?'hour':visit<3?'half':'five');}
+assert.notEqual(getStoryRound(0,1,0).target,getStoryRound(0,1,1).target);
 assert.deepEqual(minuteSteps(715,3),[0,5,10]);assert.ok(dropIsCorrect('Monday','Monday'));assert.equal(dropIsCorrect('Monday','Tuesday'),false);
 const data=[{id:1},{id:2},{id:3}];assert.deepEqual(shufflePictures(data,()=>.999).map(v=>v.id),[2,3,1]);assert.deepEqual(data.map(v=>v.id),[1,2,3]);
 console.log('Picture curriculum: all 12 activities, unambiguous answers, clock wraparound and all 3 story stages passed.');

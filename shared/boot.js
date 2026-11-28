@@ -1,3 +1,4 @@
+import {mergeGameSave} from './saveState.js';
 // Browser-hosted replacement for the small platform services these games use.
 // Every asset resolves within this repository. No account or remote API is needed.
 const gameURL = new URL('./', location.href);
@@ -58,7 +59,7 @@ try {
     shouldUseTouchControls: () => matchMedia('(pointer: coarse)').matches,
     getUserGameState: async () => ({ state: readState(), success: true }),
     saveUserGameState: async state => {
-      memoryState = JSON.parse(JSON.stringify(state));
+      memoryState = mergeGameSave(readState(),state);
       try { localStorage.setItem(key, JSON.stringify(memoryState)); } catch {}
       return { state: memoryState, success: true };
     },
@@ -72,8 +73,9 @@ try {
   await import(new URL(slug === 'animal-mayhem' ? 'park.js' : 'game.js', gameURL));
   if(slug!=='animal-mayhem'){notify('layout',{wide:true});status.hidden=true;const {chooseActivity}=await import('./activityMenu.js');await chooseActivity(slug,assets);}
   const arcade=new URLSearchParams(location.search).get('arcade')||window.__ENTRY_ARCADE;
-  if(['pop','sort','route','cook'].includes(arcade)){const {startMiniGame}=await import('./miniGame.js');await startMiniGame(arcade,window.lib);notify('layout',{wide:true});}
-  else{await window.run('play');notify('layout',{wide:slug==='animal-mayhem'});}
+  if(slug==='animal-mayhem'&&new URLSearchParams(location.search).has('safari')){const {startSafari}=await import('../games/animal-mayhem/safari.js');await startSafari(window.lib);notify('layout',{wide:true});}
+  else if(['pop','sort','route','cook'].includes(arcade)){const {startMiniGame}=await import('./miniGame.js');await startMiniGame(arcade,window.lib);notify('layout',{wide:true});}
+  else{await window.run('play');notify('layout',{wide:slug==='animal-mayhem'||Boolean(window.__WIDE_GAME)});}
   engine = window.__ANIMAL_GAME || window.__CLOCK_GAME || window.__SPROUT_GAME;
   setMuted(muted);
   status.hidden = true;

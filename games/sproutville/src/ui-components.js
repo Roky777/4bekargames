@@ -181,7 +181,7 @@ export function createPaintedSpeechBubble(scene, x, y, width, height, lineText) 
   const txt = scene.add.text(-18, -4, lineText, {
     fontFamily: UI_FONT, fontSize: '25px', fontStyle: 'bold', color: INK, align: 'center', wordWrap: { width: width - 120 },
   }).setOrigin(0.5);
-  while (txt.height > height - 18 && parseInt(txt.style.fontSize, 10) > 14) txt.setFontSize(parseInt(txt.style.fontSize, 10) - 1);
+  while (txt.height > height - 18 && parseInt(txt.style.fontSize, 10) > 24) txt.setFontSize(parseInt(txt.style.fontSize, 10) - 1);
   bubble.add([tail, panel, txt, speakerBadge(scene, width / 2 - 46, -4, lineText)]);
   bubble.setSize(width, height).setInteractive();
   bubble.on('pointerdown', () => speak(lineText, { force: true }));
@@ -198,9 +198,9 @@ export function createSproutQuestionBubble(scene, y, lineText, width = 540, heig
   tail.fillStyle(0xffffff, 1).fillTriangle(bx - width / 2 + 16, -11, bx - width / 2 + 16, 11, bx - width / 2 - 12, 4);
   const panel = createPaperPanel(scene, bx, 0, width, height);
   const txt = scene.add.text(bx - 26, -4, lineText, {
-    fontFamily: UI_FONT, fontSize: '24px', fontStyle: 'bold', color: INK, align: 'center', wordWrap: { width: width - 110 },
+    fontFamily: UI_FONT, fontSize: '32px', fontStyle: 'bold', color: INK, align: 'center', wordWrap: { width: width - 110 },
   }).setOrigin(0.5);
-  while (txt.height > height - 16 && parseInt(txt.style.fontSize, 10) > 14) txt.setFontSize(parseInt(txt.style.fontSize, 10) - 1);
+  while (txt.height > height - 16 && parseInt(txt.style.fontSize, 10) > 24) txt.setFontSize(parseInt(txt.style.fontSize, 10) - 1);
   if (!window.__STANDALONE) c.add(tail);
   c.add([panel, txt, speakerBadge(scene, bx + width / 2 - 46, -4, lineText)]);
   const face = !window.__STANDALONE && (addSparkyFace(scene, bx - width / 2 - 60, 4, 104)

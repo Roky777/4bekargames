@@ -6,7 +6,7 @@ import {sfx} from './src/audio/sfx.js';
 const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
 const petIndex=id=>Math.max(0,['cow','pig','duck','elephant','monkey','frog','rabbit','fox','panda'].indexOf(id));
 export class AnimalPark extends AnimalPlayground{
- async init(){this.loading=true;await loadParkArt();await super.init();this.park=normalizePark(this.rootState.animalParkV2);this.loading=false;this.showMenu();}
+ async init(){this.loading=true;await loadParkArt();await super.init();this.park=normalizePark(this.rootState.animalParkV2);this.loading=false;this.showMenu(new URLSearchParams(location.search).has('park')?'park':'home');}
  announce(message){if(this.loading||this.phase==='menu')return;super.announce(message);}
  save(){if(!this.park)return super.save();if(this.activeMission&&!this.awarded&&this.phase!=='menu')this.park.session={id:this.activeMission.id,round:this.round,done:[...this.state.done],flubs:this.flubs};this.rootState={...this.rootState,cartoonPlayV1:this.state,animalParkV2:this.park};window.lib.saveUserGameState(this.rootState).catch(()=>{});}
  showMenu(tab='home'){
@@ -21,8 +21,8 @@ export class AnimalPark extends AnimalPlayground{
  picture(id,cls='pet-picture'){const p=el('canvas',cls);p.width=180;p.height=180;p.setAttribute('aria-hidden','true');sprite(p.getContext('2d'),id,90,96,81,0,false);return p;}
  buildHome(menu){
   const cards=el('div','park-home-cards');
-  for(const[id,title,pet]of [['adventure','Animal adventures','cow'],['pop','Balloon buddies','duck'],['park','My animal park','rabbit']]){const b=this.button('',()=>{if(id==='pop'){this.save();location.href='./index.html?arcade=pop';}else this.showMenu(id);},'park-home-card');b.append(this.picture(pet),el('strong','',title));cards.append(b);}menu.append(cards);
-  menu.append(this.button(this.park.session?'Continue adventure ▶':'Let’s play! ▶',()=>this.beginMission(this.park.session?.id??unlockedMission(this.park),true),'cartoon-next home-continue'));
+  for(const[id,title,pet]of [['safari','Animal safari','elephant'],['adventure','Animal care','cow'],['park','My animal park','rabbit']]){const b=this.button('',()=>{if(id==='safari'){this.save();location.href='./index.html?safari=1';}else this.showMenu(id);},'park-home-card');b.append(this.picture(pet),el('strong','',title));cards.append(b);}menu.append(cards);
+  menu.append(this.button('Start animal safari ▶',()=>{this.save();location.href='./index.html?safari=1';},'cartoon-next home-continue'));
  }
  buildMap(menu){
   const unlocked=unlockedMission(this.park);this.page=this.page??Math.floor(unlocked/6);const zone=Math.floor(this.page/4),meta=ZONES[zone];

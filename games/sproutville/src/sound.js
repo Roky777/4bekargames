@@ -1,3 +1,4 @@
+import {applyChildVoice} from '../../../shared/childVoice.js';
 // Lightweight Web Audio API cartoon sound effects with mute toggle.
 
 let audioCtx = null;
@@ -163,13 +164,7 @@ export function speak(text, { force = false } = {}) {
   try {
     synth.cancel();
     const u = new window.SpeechSynthesisUtterance(clean);
-    u.rate = 0.88;
-    u.pitch = 1.25;
-    u.volume = 1;
-    const voices = synth.getVoices?.() || [];
-    const v = voices.find((x) => /en[-_](US|GB|IN)/i.test(x.lang) && /female|samantha|zira|google/i.test(x.name))
-      || voices.find((x) => /^en/i.test(x.lang));
-    if (v) u.voice = v;
+    applyChildVoice(u,synth);
     duckMusic(true);
     u.onend = () => duckMusic(false);
     u.onerror = () => duckMusic(false);

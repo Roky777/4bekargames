@@ -1,3 +1,4 @@
+import {TownMissionScene} from './src/TownMissionScene.js';
 import{PauseScene}from './src/PauseScene.js';
 import {TrainRouteScene} from './src/TrainRouteScene.js';
 import {PicturePlayScene} from './src/PicturePlayScene.js';
@@ -51,11 +52,11 @@ async function run(mode) {
   }
   game.scene.add('Title', TitleScene, !window.__STANDALONE, { config, mode: runMode });
   game.scene.add('LevelSelect',LevelSelectScene);
-  game.scene.add('PicturePlay',PicturePlayScene);
+  game.scene.add('PicturePlay',PicturePlayScene);game.scene.add('TownMission',TownMissionScene);
   game.scene.add('TrainRoute',TrainRouteScene);
   game.scene.add('TownMap', TownMapScene);game.scene.add('PauseOverlay',PauseScene);
   window.setGameMuted = (muted) => { setAudioMuted(muted); if (muted) window.speechSynthesis?.cancel(); };
-  if (window.__STANDALONE) { const {navigationRoute} = await import('./src/navigationLogic.js'); const {getNavigation,getTrainProgress} = await import('./src/gameStore.js'); const {entryForPlace}=await import('./src/navigationLogic.js'); const entry=window.__ENTRY_PLACE==='train'?{key:'train:'+getTrainProgress().lastMission}:window.__ENTRY_PLACE?entryForPlace(getNavigation(),window.__ENTRY_PLACE):null; const route = navigationRoute(getNavigation(), config, runMode,entry?.key); game.scene.start(route.scene, route.data); }
+  if (window.__STANDALONE) { const {navigationRoute} = await import('./src/navigationLogic.js'); const {getNavigation,getTrainProgress,getStoryVisits} = await import('./src/gameStore.js'); const {entryForPlace,nextStoryDay}=await import('./src/navigationLogic.js'); const entry=window.__ENTRY_PLACE==='story'?{key:'day:'+nextStoryDay(getStoryVisits())}:window.__ENTRY_PLACE==='train'?{key:'train:'+getTrainProgress().lastMission}:window.__ENTRY_PLACE?entryForPlace(getNavigation(),window.__ENTRY_PLACE):null; const route = navigationRoute(getNavigation(), config, runMode,entry?.key); const mission=route.scene==='PicturePlay'&&!route.data.story&&['bakery','tower'].includes(route.data.place);window.__WIDE_GAME=mission;game.scene.start(mission?'TownMission':route.scene, route.data); }
 }
 
 let fontReady;

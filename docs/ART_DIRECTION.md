@@ -56,3 +56,8 @@ Production 2D children's game props PNG atlas with a truly transparent backgroun
 **decorations.png**
 
 Production 2D children's animal-park game decoration sprite atlas. Landscape canvas, strict 3 columns by 2 rows, six equally sized cells with generous transparent padding and each complete object centered separately. Actual transparent alpha. Row1: colourful flower garden bed in a wooden planter; round leafy apple tree with trunk and grass base; playful turquoise stone fountain with splashing water. Row2: lovely picnic blanket with wicker basket and fruit; magical pastel rainbow garden arch with fluffy clouds; cute colourful small wooden playground castle with slide. Polished children's cartoon mobile game art, clean bold dark navy outlines, rounded friendly shapes, saturated warm colours, cel shading and soft highlights. No characters, no background scene, no text or labels, no grid lines, no watermark. Each sprite is separate and does not overlap cell boundaries.
+
+
+## Scene consistency follow-up
+
+`assets/animal-park/garden-wide.png` adapts the established garden to a wide camera with open lawn, low fence and sparse edge foliage. `habitats.png` contains matching outlined farm/jungle/pond props on true alpha; these replace the realistic barn, log placeholder and primitive pond in the Safari scene. Generated through the built-in image tool using the garden as style reference; original outputs retained in the Codex generated-images directory. Assets are copied into this repository and loaded locally. No reference-app artwork is shipped.

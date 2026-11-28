@@ -34,6 +34,7 @@ function normalizeFull(raw) {
     muted: Boolean(raw?.muted),
     train: normalizeTrainProgress(raw?.train),
     navigation:normalizeNavigation(raw?.navigation),
+    storyVisits:Object.fromEntries([0,1,2].map(day=>[day,Math.max(0,Math.trunc(Number(raw?.storyVisits?.[day])||0))])),
   };
 }
 
@@ -67,6 +68,7 @@ export async function syncRemoteProgress() {
         muted: forcedMute?true:hasLocalSave?state.muted:typeof remote.muted==='boolean'?remote.muted:state.muted,
         train: mergeTrainProgress(state.train,remote.train),
         navigation:mergeNavigation(state.navigation,remote.navigation),
+        storyVisits:Object.fromEntries([0,1,2].map(day=>[day,Math.max(state.storyVisits?.[day]||0,Number(remote.storyVisits?.[day])||0)])),
       });
       state = merged;setAudioMuted(state.muted);
     }
@@ -141,5 +143,7 @@ export function flushTrainProgress(){if(trainSaveTimer){clearTimeout(trainSaveTi
 export function recordTrainWin(mission){clearTimeout(trainSaveTimer);trainSaveTimer=null;const train=getTrainProgress();train.clears[mission]++;delete train.sessions[mission];train.lastMission=Math.min(5,mission+1);state={...state,train};persist();return train;}
 
 export function getNavigation(){return normalizeNavigation(state.navigation);}
+export function getStoryVisits(){return state.storyVisits||{};}
+export function recordStoryVisit(day){state={...state,storyVisits:{...state.storyVisits,[day]:(state.storyVisits?.[day]||0)+1}};persist();}
 export function rememberNavigation(key,round=0){const navigation=normalizeNavigation({...getNavigation(),resume:{key,round},updatedAt:Date.now()});state={...state,navigation};persist();}
 export function completeNavigation(key){state={...state,navigation:nextNavigation(state.navigation,key)};persist();return state.navigation;}

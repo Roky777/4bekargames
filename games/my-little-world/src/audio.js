@@ -1,3 +1,4 @@
+import {applyChildVoice} from '../../../shared/childVoice.js';
 // Friendly voice narration (Web Speech API) and synthesized Web Audio sound effects.
 // Safe in headless/muted environments: never throws if audio or speech is unavailable.
 
@@ -44,9 +45,7 @@ export function speakText(text) {
   try {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.rate = 0.95;
-    utter.pitch = 1.12;
-    utter.volume = 0.95;
+    applyChildVoice(utter,window.speechSynthesis);
     window.speechSynthesis.speak(utter);
   } catch {
     // Ignore speech synthesis errors in restricted contexts

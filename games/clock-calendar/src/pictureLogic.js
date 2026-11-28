@@ -34,11 +34,11 @@ export function getPictureRounds(place,level=1){
  }
  return[];
 }
-export function getStoryRound(day,step){
+export function getStoryRound(day,step,visit=0){
  const days=[['wake','breakfast','school'],['wake','socks','shoes'],['bath','dress','party']];
  const d=Math.max(0,Math.min(2,Number(day)||0));
  if(step===0)return{kind:'order',items:days[d].map(id=>id==='party'?item(id,'cupcake'):routine(id))};
- if(step===1)return time([480,600,180][d],{snap:'hour'});
+ if(step===1){const lap=Math.max(0,Math.trunc(Number(visit)||0)),precision=lap===0?60:lap<3?30:5,target=([480,600,180][d]+lap*precision)%720;return time(target,{snap:precision===60?'hour':precision===30?'half':'five'});}
  const sets=[['breakfast','snack','sleep'],['breakfast','shoes','bath'],['dress','party','sleep']];
  return{kind:'dayParts',items:sets[d].map((id,i)=>item(id,id==='snack'?'symbol_snack':id==='party'?'cupcake':'routine_'+id,{target:['morning','afternoon','night'][i]}))};
 }

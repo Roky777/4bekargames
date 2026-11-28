@@ -4,3 +4,6 @@ test-results/
 *.log
 .env
 .env.*
+
+# Local reference-app captures; never deployed as game assets.
+reference-research/

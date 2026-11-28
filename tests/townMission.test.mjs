@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeTownMission,townOrder,serveTownOrder,nextTownDay} from '../games/clock-calendar/src/townMissionLogic.js';
+import {makeRecipe,addIngredient,beginCooking,missingIngredients} from '../shared/miniLogic.js';
+import {HealthyAdventure} from '../games/my-little-world/src/playAdventure.js';
+import {normalizeAdventure} from '../games/my-little-world/src/playLogic.js';
+import {nextStoryDay} from '../games/clock-calendar/src/navigationLogic.js';
+test('story replays rotate through the least played day instead of repeating day one',()=>{const visits={};const days=[];for(let i=0;i<9;i++){const day=nextStoryDay(visits);days.push(day);visits[day]=(visits[day]||0)+1;}assert.deepEqual(days,[0,1,2,0,1,2,0,1,2]);});
+test('food added to the same spot remains visibly separated',()=>{const recipe=makeRecipe(0);for(const id of recipe.wanted)addIngredient(recipe,id);for(let i=0;i<recipe.toppings.length;i++)for(let j=0;j<i;j++)assert.ok(Math.hypot(recipe.toppings[i].x-recipe.toppings[j].x,recipe.toppings[i].y-recipe.toppings[j].y)>=.22);});
+test('town orders require three deliveries before a new day and preserve earned stars',()=>{let p=normalizeTownMission();assert.deepEqual(nextTownDay(p),p);for(let i=0;i<3;i++)p=serveTownOrder(p);assert.deepEqual(serveTownOrder(p),p);const next=nextTownDay(p);assert.equal(next.day,1);assert.equal(next.served,0);assert.equal(next.stars,3);});
+test('clock orders stay reachable at every difficulty and start unsolved',()=>{for(let day=0;day<1000;day++)for(let i=0;i<3;i++){const o=townOrder(day,i);assert.equal(o.target%o.step,0);assert.notEqual(o.start,o.target);assert.ok(o.target>=0&&o.target<720);}});
+test('recipe cards require the pictured ingredients, not repeated copies of one food',()=>{for(let level=0;level<30;level++){const m=makeRecipe(level);for(let i=0;i<m.required;i++)addIngredient(m,m.wanted[0]);assert.equal(beginCooking(m),false);for(const id of missingIngredients(m))assert.ok(addIngredient(m,id));assert.equal(beginCooking(m),true);if(m.kind==='fruit')assert.deepEqual(new Set(m.available),new Set([5,9,10]));}});
+test('healthy-day journey proceeds through body, hygiene, food and routine, then replays',()=>{const game=Object.create(HealthyAdventure.prototype);game.store={progress:normalizeAdventure()};const visits=[];game.begin=(world,level)=>{game.world=world;game.level=level;visits.push(world);};game.startHealthyDay();for(let i=0;i<4;i++)game.advanceHealthyDay();assert.deepEqual(visits,['senses','wash','lunch','day','senses']);assert.equal(game.storyStep,0);});
