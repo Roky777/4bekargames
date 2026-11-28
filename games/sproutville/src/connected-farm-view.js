@@ -70,6 +70,7 @@ export function drawConnectedFarm(g){const p=g.farm,w=p.world,s=w.story,c=g.ctx;
  if(g.pourPoint){for(let i=0;i<4;i++)g.image('water',g.pourPoint.x-12+i*8,g.pourPoint.y-24+(g.time/12+i*11)%45,10,17);}
  for(const f of g.connectedFlights||[]){const t=Math.min(1,(g.time-f.at)/650);worldItem(g,f.crop,mix(f.x,FARM_ACTORS.basket.x,t),mix(f.y,FARM_ACTORS.basket.y,t)-Math.sin(t*Math.PI)*100,50*(1-t*.4));}
  if(g.returnCoinsAt&&g.time-g.returnCoinsAt<2000){const t=(g.time-g.returnCoinsAt)/2000;for(let i=0;i<5;i++)g.image('coin',mix(390,80,t)+Math.sin(i)*18,mix(470,55,t)-Math.sin(t*Math.PI)*70,25);}
+ const learning=g.learningMoment,animalWord=g.wordMoment&&g.time-g.wordMoment.at<3400;if(learning&&!animalWord&&g.time-learning.at<2100)goalWord(g,learning.word,learning.x,learning.y,30,learning.at);
  // Utilities stay quiet. Direction comes from characters, tools and visible work.
  g.rounded(18,22,145,70,24,'#fff9e7',INK,3);g.image('coin',52,57,35);g.text(String(p.coins),112,57,29);g.icon(g.muted?'♪̸':'♪',660,57);guide(g);
 }
