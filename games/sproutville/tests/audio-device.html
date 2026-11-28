@@ -1,0 +1,11 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Farm audio device check</title>
+<style>body{font:22px system-ui;padding:20px;background:#163c30;color:#fff}button{font:inherit;padding:20px;margin:10px}pre{white-space:pre-wrap}</style>
+<h1>Farm audio check</h1><button id="start">Start sound check</button><button id="cow">Cow</button><pre id="status">Waiting for a tap</pre>
+<script type="module">
+import {FarmAudio,AUDIO_FILES} from '../src/farm-audio.js';
+const audio=new FarmAudio(),status=document.querySelector('#status');let peak=0,analyser;
+document.querySelector('#start').onclick=async()=>{audio.unlock();await audio.ready;if(audio.ctx){analyser=audio.ctx.createAnalyser();audio.master.connect(analyser);}show();};
+document.querySelector('#cow').onclick=()=>{audio.unlock();audio.playAnimal('cow');};
+function show(){if(!audio.ctx)return;audio.update(.1,{scene:'farm'});if(analyser){const samples=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(samples);for(const sample of samples)peak=Math.max(peak,Math.abs(sample));}status.textContent=JSON.stringify({context:audio.ctx.state,loaded:audio.buffers.size,expected:Object.keys(AUDIO_FILES).length,music:!!audio.music,muted:audio.muted,signalPeak:peak.toFixed(5)},null,2);}
+setInterval(show,200);
+</script>

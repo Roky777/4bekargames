@@ -23,7 +23,7 @@ const EFFECTS={
  depart:{clip:'tractor',gain:.23,gap:3,group:'vehicle'}
 };
 export class FarmAudio{
- constructor({contextFactory,fetcher=globalThis.fetch,documentRef=globalThis.document}={}){
+ constructor({contextFactory,fetcher=(...args)=>globalThis.fetch(...args),documentRef=globalThis.document}={}){
   this.contextFactory=contextFactory||(()=>new(window.AudioContext||window.webkitAudioContext)());
   this.fetcher=fetcher;this.document=documentRef;this.ctx=null;this.muted=false;
   this.hidden=!!documentRef?.hidden;this.scene='farm';this.buffers=new Map();this.loads=new Map();
