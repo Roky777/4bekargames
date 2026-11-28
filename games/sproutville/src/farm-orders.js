@@ -1,0 +1,12 @@
+import {CROPS} from './garden-state.js';
+const names={tomato:'Tomatoes',carrot:'Carrots',sunflower:'Sunflowers'};
+export const CUSTOMERS=[{id:'cafe',name:'Mira’s village café',wish:'Lunch needs fresh vegetables!',art:2},{id:'school',name:'School picnic',wish:'Help us pack a happy picnic!',art:3},{id:'florist',name:'Lily’s flower stall',wish:'Bright flowers for the village!',art:4}];
+export function fieldLevel(p,crop){return Math.min(5,1+Math.floor((p.fieldXP?.[crop]||0)/3));}
+export function orderOffers(p){const available=Object.keys(CROPS).filter((id,i)=>p.deliveries>=i*2),capacity=p.built.includes('field3')?5:p.built.includes('field2')?4:3;return Array.from({length:Math.min(3,available.length+1)},(_,i)=>{const crop=available[(p.deliveries+i)%available.length],second=available[(p.deliveries+i+1)%available.length],mixed=p.deliveries>=3&&available.length>1&&i!==0;const lines=[{crop,quantity:capacity}];if(mixed)lines.push({crop:second,quantity:Math.max(3,capacity-1)});const customer=CUSTOMERS[lines.some(l=>l.crop==='sunflower')?2:i%2],bonus=4+Math.min(12,p.deliveries)+i*2;return{id:`${p.deliveries}:${i}`,customer:customer.id,name:customer.name,wish:customer.wish,art:customer.art,lines,bonus,route:i,acceptedAt:p.deliveries};});}
+export function acceptOrder(p,id){if(p.acceptedOrder)return false;const offer=orderOffers(p).find(o=>o.id===id);if(!offer)return false;p.acceptedOrder={...offer,lines:offer.lines.map(l=>({...l,grown:false}))};return true;}
+export function nextOrderLine(p){return p.acceptedOrder?.lines.find(l=>!l.grown)||null;}
+export function finishOrderLine(p,crop){const line=nextOrderLine(p);if(!line||line.crop!==crop)return false;line.grown=true;return true;}
+export function orderManifest(p,order){return p.acceptedOrder?.lines.map(l=>({crop:l.crop,quantity:l.quantity}))||order.manifest||[{crop:order.crop,quantity:order.harvest.length}];}
+export function manifestCount(lines){return lines.reduce((n,l)=>n+l.quantity,0);}
+export function cropLabel(id){return names[id]||id;}
+export function normalizeContract(raw){if(!raw||!CUSTOMERS.some(c=>c.id===raw.customer)||!Array.isArray(raw.lines)||raw.lines.length<1||raw.lines.length>2||!raw.lines.every(l=>CROPS[l.crop]&&Number.isInteger(l.quantity)&&l.quantity>=3&&l.quantity<=5&&typeof l.grown==='boolean'))return null;return{...raw,bonus:Math.max(0,Math.min(30,Number(raw.bonus)||0)),route:Math.max(0,Math.min(2,Number(raw.route)||0))};}
