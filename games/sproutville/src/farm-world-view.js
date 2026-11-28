@@ -22,13 +22,13 @@ function parcel(g,a){const p=g.farm,w=p.world,c=g.ctx;c.save();if(a.kind==='fiel
 function animal(g,id,x,y){const p=g.farm,j=p.world.animalJobs[id],item=id==='cow'?'milk':'egg';bubble(g,x+50,y+155,115,100);if(j){if(j.elapsed>=j.duration){worldItem(g,item,x+50,y+155,60);check(g,x+85,y+115,27);}else{worldItem(g,item,x+50,y+145,38);g.text(Math.ceil(j.duration-j.elapsed)+'s',x+50,y+175,25);}}else worldItem(g,p.feed?'feed':item,x+50,y+155,65);if(g.wordMoment?.animal===id&&g.time-g.wordMoment.at<3500)goalWord(g,id.toUpperCase(),x,y-230,46,g.wordMoment.at);}
 export function drawFarmWorld(g){const p=g.farm,w=p.world,c=g.ctx,cam=g.worldCamera||0,goal=worldGoal(p),next=frontier(p);c.save();c.translate(-cam,0);
  for(let x=0;x<2880;x+=720)c.drawImage(g.art.farmLand,x,0,720,1440);
- homesteadSprite(g,0,180,350,255,240);homesteadSprite(g,1,555,350,200,205);const stocked=Object.entries(w.stock).find(([,n])=>n>0);if(stocked){g.drawCrate(555,500,90,{crop:CROPS[stocked[0]]?stocked[0]:'tomato',harvest:[]});worldItem(g,stocked[0],555,487,38);}worldSprite(g,'worldPlaces',4,350,440,90,125);worldSprite(g,'worldResources',3,555,1190,240,150);g.drawBuilding(0,555,1050,105,130);
+ homesteadSprite(g,0,180,350,255,240);homesteadSprite(g,1,555,350,200,205);const stocked=Object.entries(w.stock).find(([,n])=>n>0);if(stocked){g.drawCrate(555,500,90,{crop:CROPS[stocked[0]]?stocked[0]:'tomato',harvest:[]});worldItem(g,stocked[0],555,487,38);}worldSprite(g,'worldPlaces',4,350,440,90,125);worldSprite(g,'worldResources',3,520,1190,210,140);g.drawBuilding(0,555,1050,105,130);
  if(!p.acceptedOrder&&freeWorker(p)>=0)homesteadSprite(g,2,410,520,85,125);
- const packed=p.acceptedOrder?.lines.filter(l=>l.grown||(l.packed||0)>0)||[];packed.forEach((l,i)=>worldItem(g,l.crop,445+i*35,1190,35));
+ const packed=p.acceptedOrder?.lines.filter(l=>l.grown||(l.packed||0)>0)||[];packed.forEach((l,i)=>worldItem(g,l.crop,575+i*20,1168,27));
  for(const a of WORLD_PARCELS)if(w.owned.includes(a.id)&&Math.abs(a.x-(cam+360))<500)parcel(g,a);
  if(next&&p.deliveries>0&&Math.abs(next.x-(cam+360))<400){worldSprite(g,'worldSign',0,next.x,next.y-30,185,125);g.text(String(next.cost),next.x+30,next.y-45,32);if(p.coins>=next.cost)check(g,next.x+95,next.y-76,27);}
  if(!g.worldPanel&&goal.kind!=='welcome'&&goal.kind!=='working'&&Math.abs(goal.x-(cam+360))<340&&g.time-g.lastInput>3500){pulse(g,goal.x,goal.y,goal.kind==='grow'?125:75);g.image('hand',Math.min(cam+655,goal.x+60),goal.y+65+Math.sin(g.time/300)*6,65,80);}
- if(g.maxCamera()>0){const base=Math.floor((cam+360)/720)*720;if(base>0){worldSprite(g,'worldIndustry',3,base+30,1230,100,85);}if(base<g.maxCamera())worldSprite(g,'worldIndustry',3,base+690,1230,100,85);}
+
  c.restore();bubble(g,90,57,145,75);g.image('coin',48,57,36);g.text(String(p.coins),110,57,30);g.icon(g.muted?'♪̸':'♪',660,57);
  // One pictured next action. Everything else lives at its physical place.
  bubble(g,360,1350,540,95);const order=p.acceptedOrder,line=order?.lines.find(l=>!l.grown),needed=goal.kind==='deliver'?'tractor':goal.kind==='order'?'paper':goal.kind==='seed'?'seed-packet':goal.kind==='water'?'water':goal.kind==='animal'?goal.id:line?.crop||({kitchen:'soup',orchard:'apple'})[WORLD_PARCELS.find(a=>a.id===goal.id)?.kind]||'crate';
