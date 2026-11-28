@@ -5,7 +5,7 @@ import {ensureConnectedFarm,FARM_ACTORS,ROW_SPOTS,acceptNeighbour,plantConnected
 import {drawConnectedFarm,neighbourPoint} from './connected-farm-view.js';
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export class ConnectedFarmGame extends FarmWorldGame {
- constructor(root,art){super(root,art);ensureConnectedFarm(this.farm);this.worldCamera=0;this.worldTarget=0;this.worldPanel=null;this.connectedFlights=[];this.connectedPointer=null;this.heldObject=null;this.lastCowCall=-9000;this.farm.world.story.transition=0;this.storeFarm();this.refresh();}
+ constructor(root,art){super(root,art);ensureConnectedFarm(this.farm);this.worldCamera=0;this.worldTarget=0;this.worldPanel=null;this.connectedDelivery=true;this.connectedFlights=[];this.connectedPointer=null;this.heldObject=null;this.lastCowCall=-9000;this.farm.world.story.transition=0;this.storeFarm();this.refresh();}
  maxCamera(){return 0;}
  refresh(){if(!this.farm?.world?.story)return super.refresh();if(this.screen!=='farm')return super.refresh();const p=this.farm,s=p.world.story,hits=[];const add=(type,id,x,y,w,h,label)=>hits.push({type,id,x,y,w,h,r:Math.min(w,h)/2,label});const actor=(type,id,a,w,h,label)=>add(type,id,a.x,a.y,w,h,label);
  actor('neighbour',0,neighbourPoint(this),130,220,'Help your visiting neighbour');add('sound',0,660,57,75,75,'Toggle sound');if(s.stage==='welcome'){this.setHits(hits);return;}
