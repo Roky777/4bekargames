@@ -10,11 +10,11 @@ There is no activity catalogue, separate planting/care page, permanent task stri
 
 ## Playing without reading
 
-Drag the seed packet onto the three planting spots. Selecting the packet and tapping each spot is also supported. Drag/hold the watering can over the sprouts, or drop it onto each spot. Watered seeds visibly become shoots. A brief cutaway on the actual field shows roots growing below the soil while the helper works nearby. Later plantings can be assigned to the helper without repeating the first lesson.
+Drag the seed packet onto the three planting spots. Selecting the packet and tapping each spot is also supported. Drag/hold the watering can over the sprouts, or drop it onto each spot. Watered seeds visibly become shoots. Plants remain rooted in the field as they grow through seedling, young and mature stages; the former automatic root cutaway has been removed. Later plantings can be assigned to the helper without repeating the first lesson.
 
 Tap or sweep across ripe produce to pick it into the request. Bring hay to the cow or select it and tap her trough. The cow approaches and feeds; milk becomes collectible after her short production cycle. Tap the milk to collect it, or drag it towards the basket. Select/drag the completed basket to the trailer; tapping the tractor after selecting the basket is a forgiving alternative. Tap the loaded tractor to leave.
 
-Characters, physical tools, actual food and short idle demonstrations explain actions. The only permanent utility controls are the quiet coin counter and sound toggle. Written words are optional exposure, never an answer gate. COW appears with the animal’s recorded call; ROOTS appears beside the temporary cutaway. Spoken English name/letter narration remains deferred.
+Characters, physical tools, actual food and short idle demonstrations explain actions. The only permanent utility controls are the quiet coin counter and sound toggle. Written words are optional exposure, never an answer gate. COW appears with the animal’s recorded call. Spoken English name/letter narration remains deferred.
 
 ## Purpose and progress
 
@@ -28,10 +28,16 @@ Hold GO to accelerate and BRAKE to slow. On desktop, Right arrow accelerates; Le
 
 ## Scope and saves
 
-This is the first complete connected section for review, not the full proposed grade 1–3 farm/nature world. It covers early seeds, water, roots/leaves, crop-to-food purpose, cow sounds, hay, barn and milk. The planned wheat/bean learning, birds/insects, nests, woodland and pond habitats, and deeper production/exploration still require subsequent work and child playtesting. Existing larger-world source remains reusable but is not presented as separate activities here.
+This is the first complete connected section for review, not the full proposed grade 1–3 farm/nature world. It covers early seeds, water, visible leaves/growth, crop-to-food purpose, cow sounds, hay, barn and milk. The planned wheat/bean learning, birds/insects, nests, woodland and pond habitats, and deeper production/exploration still require subsequent work and child playtesting. Existing larger-world source remains reusable but is not presented as separate activities here.
 
 Existing coins, owned land, stocks and workers are retained. On entering the new onboarding once, an older active customer order and worker jobs are archived in world.story.previousOrder/previousJobs, preserving their packed crops and elapsed work while the new neighbour request begins. That archived work is not part of this first-section review loop. The new seed/water interactions, harvest picks, basket loading and construction progress survive reloads. A reload after payment returns to the farm with its expansion available.
 
 ## Source and artwork
 
 The public controller is src/connected-farm-game.js; connected-farm-state.js holds interactions/progression and connected-farm-view.js draws the scene. It builds on the existing farm economy and hill-driving modules. PNG objects share the farm ground and lighting. Precomputed local sprite regions avoid flood-filling large atlases on the phone at startup. ASSET_PROMPTS.md records generated/edit prompts and saved asset paths; assets/FONT-LICENSE.txt records the font licence. Private reference captures and rejected art are not shipped.
+
+## Motion and touch polish
+
+The neighbour uses separate eight-pose front/back PNG walk cycles, fixed ground anchors and distance-based footsteps. Paths take time proportional to their length. The helper approaches with a walk cycle and uses four raking or pouring poses beside the soil; the taught first row is not raked again. Milk rests on a stool, seeds sit at the shed entrance, and the can rests beside the well clear of the walking path. Invalid drops return to their home fixture.
+
+Only one pointer owns a gesture. Cancellation, lost capture and app hiding release held tools. Watering uses elapsed time rather than move-event count; dropping the can onto a sprout also completes that spot. Invisible hay supplies have no hit target, and tapping the hay supply cannot feed the cow. Basket loading keeps the basket on the trailer while the neighbour walks to the gate. The existing production, delivery and expansion loop remains intact.
