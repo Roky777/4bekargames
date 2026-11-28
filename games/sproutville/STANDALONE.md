@@ -1,41 +1,35 @@
-# Sproutville — your little homestead
+# Sproutville — a growing little farm
 
-Upload this folder to a static HTTP(S) host and open index.html. The game is independent of the four-card launcher, Astrocade, shared folders, CDNs and backends. Artwork, audio and the font are local.
+Upload this folder to a static HTTP(S) host and open index.html. The game is independent of the four-card launcher, Astrocade, shared folders, CDNs and backends. Artwork, audio and the font are local. Farming stays portrait; only driving and its reward use landscape.
 
-## The farm connects everything
+## The playable loop
 
-A picture-led playable introduction welcomes the child to their farm, raises its flag, accepts a customer’s pictured request, grows food, delivers it and buys the adjacent carrot meadow. Existing saved work is preserved. Farming stays portrait; only delivery and its reward use landscape, with rotation/fullscreen support where the browser permits it.
+A short pictured introduction leads to a customer request. One helper is available immediately. Tap the tomato field to send the helper to work; crops grow visibly in the same farm. Tap again to lend a little help, or let the worker finish. Tap the finished harvest to collect it. Requested crops load the order automatically; spare produce remains stored in a crate beside the shed. Tap that crate to inspect stock. Tap the packed tractor to drive to the customer, park and receive payment. Tap the next adjoining land's physical price sign to buy it when affordable.
 
-The starting farm includes a farmhouse, seed/tool shed, free water well, tomato field, cow barn, Daisy, feed and a delivery tractor. Tap the order post to read a customer letter over the farm, then tap the requested field. Tomato vines need supports, carrot rows need raking/thinning and roots pulled out, and sunflowers need sunshine and bee visits. A farmhouse button returns directly from a growing field to the farm. Packed harvests appear at the delivery tractor. Tap it once the order’s crops and requested milk/eggs are ready.
+The starting view is one fenced piece of land: house, shed, growing rows, helper, well and delivery gate. There is no always-visible inventory dashboard, currency table or activity catalogue. Only the current task has a pictured guide. Additional camera navigation appears once the farm reaches adjoining areas. Owned land and jobs persist.
 
-Purchases happen at the actual places: carrot meadow 40 coins, sunflower meadow 95, duck pond 85, first helper 55, second helper 95, tractor upgrade 75. A pictured packet at the seed shed reveals its four-coin price before spending; a required empty packet shows its price immediately. Feed refills at the barn cost three coins for three feeds; a neighbour helps if required feed is unaffordable. Initial seed packets and animal feed are supplied, and the well makes water free. No shop catalogue or upgrade menu is needed.
+## Growing, resources and workers
 
-Care for a cow or duck by bringing grain and water, rubbing it clean and collecting milk/eggs. Real project animal sounds can be heard. Goods join the delivery and some customer requests explicitly require them. Care renews after each completed delivery.
+The first helper grows tomatoes without repeated manual activity screens. Crops use one seed packet and one water; harvesting returns a packet for replanting. Water refills freely at the well. The shed sells three seed packets for four coins. A neighbour supplies a recovery packet if an empty seed stock and insufficient coins would block progress. Feed refills cost three coins; a basic recovery portion prevents a dead end.
 
-## Helpers and progress
+The farmhouse offers additional permanent workers for 35, 80 and 125 coins, up to four total. Each job reserves one free worker until its harvest is collected. Multiple fields and production buildings can work together. Jobs progress during active play, including deliveries, and pause when the game is paused. There is no offline decay or real-money spending.
 
-Tap a hired helper, then a requested crop field. One seed packet is used. A helper walks to the field, tends it and packs a crate while the child plays other parts of the farm. Tap a finished crate to collect it. Tap a working field to join in without paying for another packet, so waiting is optional. Two helpers can tend two different crops of one mixed order. Work advances during active play and pauses with the game; no offline decay occurs.
+## Land and production
 
-Purchased land stays owned, adds visible planting spaces and unlocks its crop. Fields gain saved experience from delivered orders and improve crop value through five levels. Customer orders can combine two crops; packed batches remain while the next grows. There are three crops, two animal types and a finite set of upgrades. Orders/routes remain repeatable after upgrades; child playtesting is needed to tune progression and difficulty.
+The first tomato garden is free. Further land adds, in sequence: carrot meadow (38), cow pasture (55), feed mill (65), sunflower hill (80), duck pond (90), kitchen (110), orchard (130), larger tomato garden (145), larger carrot meadow (160), larger sunflower garden (180). The single displayed purchase currency is coins; earned timber is applied automatically rather than adding another purchase decision.
 
-## Driving
+Tomatoes, carrots and sunflowers have different growth durations and worker poses; sunflowers receive bee visits. Harvest sizes increase on larger fields. Feed production consumes two sunflowers and supplies four feeds. Feed animals to start their short production cycle, then collect milk or eggs. A real animal call is paired with its printed name without requiring an answer. The kitchen uses two tomatoes and one carrot to make two soups. The orchard uses water to grow four apples. Later customer orders can require those products as well as crops and animal goods. Stored food therefore has a purpose beyond a single request.
 
-Hold GO to accelerate, BRAKE to slow down. On desktop Right arrow accelerates; Left arrow or Space brakes. Cross hills, rocks and mud, wait for ducks, brake carefully on the narrow bridge, collect coins and brake to park at the customer. Skill stars reward bridge care, safe crossing and parking. Rough driving reduces bonuses but does not destroy the harvest. Unloading and payment follow a completed stop.
+This is a finite progression build: eleven growing/production parcels including the starter field, three field crops, two animal types, soup, apples and four workers. Orders and routes remain repeatable after all land is owned. It is not an unlimited sandbox. Pacing and non-reader comprehension still require child playtesting.
 
-Music and action/engine/reward sounds start after user input. The farm sound button mutes them. Narration is deferred. Progress saves in this browser; a road reload restarts the route with the packed harvest retained.
+## Driving and learning
 
-## Source and assets
+Hold GO to accelerate and BRAKE to slow. Desktop Right arrow accelerates; Left arrow or Space brakes. Hills, mud, rocks, a narrow bridge, crossing ducks, coins and parking provide the delivery challenge. Rough driving reduces bonuses without destroying the crop payment. Music, engine, action, animal and reward audio start after user input. Narration remains deferred.
 
-The public controller is src/homestead-game.js, with farm state/ownership/helpers in homestead-state.js and its coherent scene in homestead-view.js. It reuses the crop, animal-care, order, economy and hill-driving modules. garden.js supplies the base renderer/input and boot. Older catalogue/activity code in the development source is not reachable from the public farm.
+Pictures and physical consequences carry the flow. Cow/duck calls show COW/DUCK in context; no quiz, spelling-entry screen or reading check blocks progress. Printed words offer incidental exposure, not a claim of measured learning outcomes.
 
-Original generated asset prompts are included in ASSET_PROMPTS.md. Font license: assets/FONT-LICENSE.txt. Phone-reference captures and third-party app art/code are not included.
+## Saves, source and artwork
 
-## Play without reading
+Progress saves in this browser under the existing living-farm v2 key. Existing owned crops and animal goods are retained. Partly completed older gardening sessions become visible worker progress; old helper work is carried forward. Reloading a delivery retains its packed order and product reservations.
 
-Orders display the actual requested items rather than relying on written quantities. Crop and animal care use illustrated object-to-target diagrams, visible tools, forgiving interactions and demonstrations. Driving cues picture the pedal needed for the current situation; rotation help animates a phone outline. Prices retain numbers, while an affordable purchase has a green check and changes the actual place. Text labels are secondary.
-
-When cows or ducks make their recorded sounds, COW or DUCK appears with the animal, with a brief letter emphasis. Crop-care pictures expose words such as SEED, WATER, SUN, BEE, TOMATO and CARROT in context. This is incidental vocabulary exposure, not a reading test or a claim of proven learning outcomes. No answer, spelling entry or reading check is required to continue. Spoken narration and letter-name audio are deferred.
-
-## Gradual introduction
-
-The first three deliveries present one customer at a time and provide the needed seed packet. Only the current farm task is actionable; sound/help remain available. Future buildings and purchase signs appear gradually: animal requests after two deliveries, sunflower land after four, mixed crops after five, helpers after six, pond after eight, stronger tractor after ten and second helper after twelve. The next affordable improvement can be deferred for another order. Owned plots stay visible. Existing mixed orders keep their progress and show the next crop rather than their whole manifest. Unlock timing is provisional pending child playtests.
+The public controller is src/farm-world-game.js, with state/economy in farm-world-state.js and drawing in farm-world-view.js. The existing crop, animal, order and hill-driving modules remain reusable. The main farm uses local PNG scene/object art; canvas code positions and animates the raster artwork and draws interface controls. ASSET_PROMPTS.md records selected asset paths and generation/edit prompts. Font license: assets/FONT-LICENSE.txt. Private reference-app captures and rejected art are not included.
