@@ -1,55 +1,35 @@
-# Sproutville — the first connected farm section
+# Sproutville — one growing farm
 
-Upload this folder to a static HTTP(S) host and open index.html. It is independent of the four-card launcher, Astrocade, shared folders, CDNs and backends. All artwork, audio, font and sprite metadata are local. The current review build focuses on the first connected section agreed in the design plan: house, first field, one helper, cow, visiting neighbour, delivery, return and adjoining field construction.
+Upload this folder to a static HTTP(S) host and open index.html. This is an independent game: the launcher, Astrocade, shared folders, external CDNs and backends are not required. Artwork, audio, fonts and sprite metadata are packaged locally.
 
-## One playable place
+## Play
 
-The neighbour walks into the farm holding an empty basket and shows the food needed in a thought bubble. Tap the neighbour, then the requested field. The first row is planted and watered directly on the farm. The helper continues tending it while the child feeds the cow. Ripe produce goes into the neighbour’s basket; collected milk completes the same request. Load that basket onto the tractor, drive through the gate, deliver it and return automatically to the same farm. Payment makes the adjoining field affordable. A worker clears and builds that field in view.
+A neighbour arrives with a basket and pictures the needed food. Touch the person, then the requested field. The first planting shows how to drop seeds and water; a helper continues the growing work. Later plantings can be assigned directly to a helper. Tap ripe tomatoes, pull carrots upward, carry hay to Daisy's trough, and collect milk. Short idle demonstrations show the next useful gesture. Words provide optional exposure; reading is never an answer gate.
 
-There is no activity catalogue, separate planting/care page, permanent task strip, grade selector, inventory dashboard or end-of-delivery menu in this public section. Only driving changes to landscape, continuing the same loaded tractor’s journey. The four-game launcher remains separate from the game.
+As crops and animal goods become ready they fill the same request. Carry the finished basket to the tractor, then touch the loaded tractor to leave. Delivery alone switches to landscape. Hold GO to accelerate and BRAKE to slow; desktop Right arrow accelerates and Left arrow or Space brakes. Hills, mud, rocks, a bridge, crossing ducks, coins and parking vary the route. The game returns automatically to the same farm and pays once.
 
-## Playing without reading
+## Grow the land
 
-Drag the seed packet onto the three planting spots. Selecting the packet and tapping each spot is also supported. Drag/hold the watering can over the sprouts, or drop it onto each spot. Watered seeds visibly become shoots. Plants remain rooted in the field as they grow through seedling, young and mature stages; the former automatic root cutaway has been removed. Later plantings can be assigned to the helper without repeating the first lesson.
+Deliveries fund a carrot field, another helper, a wheat/pasture meadow, mill, beans, chicken shelter, kitchen and nature meadow. The later pond, woodland and nesting branch must be restored through real actions before their animals settle in. Better tools and another helper improve the farm's capacity. Only the next site is offered, with its price on the land. Purchased areas share the same map and paths; follow an open path gate or drag empty ground to look around. The outer boundary moves outward when land is added.
 
-Tap or sweep across ripe produce to pick it into the request. Bring hay to the cow or select it and tap her trough. The cow approaches and feeds; milk becomes collectible after her short production cycle. Tap the milk to collect it, or drag it towards the basket. Select/drag the completed basket to the trailer; tapping the tractor after selecting the basket is a forgiving alternative. Tap the loaded tractor to leave.
+Wheat is cut with the sickle and becomes flour and bran feed. Pasture provides hay for the cow. Grain feeds chickens and ducks. Beans need supports; flowering plants attract bees. Beans, flour and carrots make a meal. Requests use the unlocked resources, sometimes combining several ingredients. Missing ingredients lead back to their actual producer. The well refills water and the shed supplies the starter crop seeds. Harvests return planting seed. There is one currency and no paid items or offline decay.
 
-Characters, physical tools, actual food and short idle demonstrations explain actions. The only permanent utility controls are the quiet coin counter and sound toggle. Written words are optional exposure, never an answer gate. COW appears with the animal’s recorded call. Spoken English name/letter narration remains deferred.
+A newly introduced field teaches seed placement once; helpers handle repeated care after that. Every growing, production, construction and carrying assignment uses the limited worker pool. Joining crop care gives a small bounded benefit rather than letting repeated taps instantly complete a crop. Ripe wheat uses a cutting sweep, carrots use a pull, and direct accessible activation provides equivalent actions. Helpers carry completed harvests home before the required goods can be loaded. In-progress work and carrying trips survive a reload.
 
-## Purpose and progress
+## Learning through useful work
 
-The initial helper and cow are supplied. Crops consume seed and water; harvests return seed for replanting. Water is available from the well. An empty seed stock can be replenished at the shed. Hay represents cow feed; a basic recovery supply prevents a required animal request from stranding the child. The cow has a visible barn and trough.
+The cow's call, barn, hay and milk belong together. Chickens eat grain at their shelter. Ducks use a cleaned, filled pond. Trees need planting and water; deer return to the restored woodland. Nesting twigs become a nest on a real tree branch and a bird returns. Bees visit the flowers. Animal names appear with recorded calls.
 
-The adjoining carrot field costs 38 coins and takes a short visible building sequence. A second helper can subsequently be hired at the house for 35 coins. New requests alternate the owned crops, sometimes need milk, and later combine small batches. Helpers can work in parallel. Work pauses with the game; no offline decay, paid currency or loss of the harvest’s base payment is introduced.
+The child sees seed, shoot, leaves and mature crop stages; brief root views remain beneath the actual growing plant. Water and light have visible effects, and helpers recover a passing cloud if the child is occupied. Short seed/water/root/stem/grain/bean words are exposure rather than tasks. Optional English name/letter narration remains deferred.
 
-## Driving
+## Sound and touch
 
-Hold GO to accelerate and BRAKE to slow. On desktop, Right arrow accelerates; Left arrow or Space brakes. Hills, mud, rocks, a narrow bridge, crossing ducks, coins and parking provide the delivery challenge. Unloading is followed by an automatic return to the farm rather than a separate reward/activity menu. Payment is made once per delivery, including across reloads.
+One local recorded instrumental bed accompanies restrained soil, water, harvest, loading, construction and payment effects. Animal calls take priority and lower the music. Sound starts after a gesture; mute persists and background tabs suspend playback. A single pointer owns each interaction. Cancelled or misplaced gestures cannot collect goods; tools have both drag and tap-to-place paths. Physical controls follow the panned camera while hit testing retains world coordinates.
 
-## Scope and saves
+## Saves and scope
 
-This is the first complete connected section for review, not the full proposed grade 1–3 farm/nature world. It covers early seeds, water, visible leaves/growth, crop-to-food purpose, cow sounds, hay, barn and milk. The planned wheat/bean learning, birds/insects, nests, woodland and pond habitats, and deeper production/exploration still require subsequent work and child playtesting. Existing larger-world source remains reusable but is not presented as separate activities here.
+Existing coins, land, stocks and workers are retained. Older pre-connected orders/jobs are archived in world.story.previousOrder/previousJobs when the connected introduction is first adopted. The expanded release persists its new jobs, learned actions, construction, habitat changes, supplies and helper carrying trips under world.life. Payment remains guarded against duplicate reload rewards.
 
-Existing coins, owned land, stocks and workers are retained. On entering the new onboarding once, an older active customer order and worker jobs are archived in world.story.previousOrder/previousJobs, preserving their packed crops and elapsed work while the new neighbour request begins. That archived work is not part of this first-section review loop. The new seed/water interactions, harvest picks, basket loading and construction progress survive reloads. A reload after payment returns to the farm with its expansion available.
+The complete connected progression is implemented; hands-on child playtesting is still needed to validate comprehension and enjoyment. This is not a claim that the game is perfect or that educational outcomes have been measured. This release's automated simulation completes 32 deliveries and purchases all planned expansions using earned money without injected supplies.
 
-## Source and artwork
-
-The public controller is src/connected-farm-game.js; connected-farm-state.js holds interactions/progression and connected-farm-view.js draws the scene. It builds on the existing farm economy and hill-driving modules. PNG objects share the farm ground and lighting. Precomputed local sprite regions avoid flood-filling large atlases on the phone at startup. ASSET_PROMPTS.md records generated/edit prompts and saved asset paths; assets/FONT-LICENSE.txt records the font licence. Private reference captures and rejected art are not shipped.
-
-## Motion and touch polish
-
-The neighbour uses separate eight-pose front/back PNG walk cycles, fixed ground anchors and distance-based footsteps. Paths take time proportional to their length. The helper approaches with a walk cycle and uses four raking or pouring poses beside the soil; the taught first row is not raked again. Milk rests on a stool, seeds sit at the shed entrance, and the can rests beside the well clear of the walking path. Invalid drops return to their home fixture.
-
-Only one pointer owns a gesture. Cancellation, lost capture and app hiding release held tools. Watering uses elapsed time rather than move-event count; dropping the can onto a sprout also completes that spot. Invisible hay supplies have no hit target, and tapping the hay supply cannot feed the cow. Basket loading keeps the basket on the trailer while the neighbour walks to the gate. The existing production, delivery and expansion loop remains intact.
-
-## Recorded audio and learning cues
-
-The public section uses one locally packaged recorded farm instrumental and a short, balanced foley palette. Soil, water, harvest, loading and payment have distinct feedback. The former oscillator melody, buzzy engine and extra legacy UI beep are removed. At most three effect voices play; repeated pouring cannot stack; steps give way to farm actions. Animal calls take priority and lower the music. Sound begins after a gesture, mute persists, and hidden tabs suspend playback. `assets/audio/CREDITS.md` records the original exported recordings, CC0 foley sources and processing.
-
-Learning remains in the farm actions: seeds must be planted and watered before growth, crop requests use one-to-one quantities, cow care leads to milk, and the cow name accompanies its call. SEED, WATER and crop names are optional short visual exposure attached to their actions. At most one such label appears, with the animal word taking priority. Reading never gates play; spoken name/letter narration remains deferred. This preserves the first section's learning rather than claiming the entire W06/W08 curriculum is complete.
-
-## Joining helpers in the expanded farm
-
-Tomatoes and carrots now have different work within their existing fields. Drag a stake from the shed to support a tomato, or select the bundle and tap the plant. Pull weeds upward beside carrot shoots. Each action helps that plant once and slightly advances its helper's work; helpers finish this care even if the child is busy elsewhere. Nothing expires or dies for a missed prompt.
-
-Ripe tomatoes are tapped or swept to pick. Carrots stay rooted: pull their leaves upward to reveal the orange root and send it into the same order basket. The idle hand demonstrates this action. Keyboard/screen-reader activation has an equivalent direct harvest. Progress and completed assistance survive reloads. After expansion and three deliveries, a second helper can be hired at the farmhouse for parallel work. Requests picture the current crop batch and needed milk, showing the next crop when the previous batch is filled. No separate activity screen is introduced.
+The public controller is src/connected-farm-game.js. Connected-farm modules hold the starter loop; farm-life modules extend it with production, expansion, habitats and interactions. PNG art shares the same map. ASSET_PROMPTS.md records artwork provenance, assets/audio/CREDITS.md records music/effects sources, and assets/FONT-LICENSE.txt records the font licence.

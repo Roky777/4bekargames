@@ -1,3 +1,5 @@
+import {lifeItem,drawLifeGround,drawLife,drawLifeTool} from './farm-life-view.js';
+import {LIFE_PLACES,TREE_SPOTS,LITTER_SPOTS,lifeFieldPosition,ownsLife,nextLifeUpgrade} from './farm-life-state.js';
 import {cropWork,careKind,canJoinCrop,cropPosition,carePosition} from './connected-crop-care.js';
 import {CROPS} from './garden-state.js';
 import {WORLD_PARCELS,worldReady,freeWorker} from './farm-world-state.js';
@@ -21,9 +23,9 @@ function workingFarmer(g,a,j){const t=j.elapsed/j.duration,first=j.handPlanted;
  animationSprite(g,'farmerWork',(rake?0:4)+frame,ground.x+105,ground.y+12,145,.76);
  if(!rake&&frame===2){for(let i=0;i<4;i++)g.image('water',ground.x+17+i*4,ground.y-20+(g.time/18+i*7)%24,7,12);}
 }
-function produce(g,id,x,y,size=70){if(id==='carrot')worldSprite(g,'cropCare',3,x,y,size*.7,size);else worldItem(g,id,x,y,size);}
+function produce(g,id,x,y,size=70){if(id==='carrot')worldSprite(g,'cropCare',3,x,y,size*.7,size);else lifeItem(g,id,x,y,size);}
 function thought(g,items,x=390,y=220){const c=g.ctx,w=Math.min(340,items.length*61+35);g.rounded(x-w/2,y-47,w,94,28,'#fff9e7',INK,3);for(let i=0;i<items.length;i++)produce(g,items[i],x-(items.length-1)*29+i*58,y,48);for(const [dx,dy,r]of [[-15,65,9],[-22,91,6]])g.ellipse(x+dx,y+dy,r,r,'#fff9e7',INK);}
-export function basketAt(g,x,y,size=105,contents=true){storySprite(g,3,x,y,size,size*.9);if(!contents)return;const o=g.farm.acceptedOrder;if(!o)return;const food=o.lines.flatMap(l=>Array.from({length:connectedPackedCount(g.farm,l)},()=>CROPS[l.crop].food));if(g.farm.cargo.milk&&o.goods?.milk)food.push('milk');if(g.farm.cargo.egg&&o.goods?.egg)food.push('egg');const c=g.ctx;c.save();c.beginPath();c.rect(x-size*.39,y-size*.14,size*.78,size*.42);c.clip();food.forEach((id,i)=>{if(i<7)produce(g,id,x+(i%3-1)*size*.2,y+size*.06-Math.floor(i/3)*size*.13,size*.3);});c.restore();}
+export function basketAt(g,x,y,size=105,contents=true){storySprite(g,3,x,y,size,size*.9);if(!contents)return;const o=g.farm.acceptedOrder;if(!o)return;const food=o.lines.flatMap(l=>Array.from({length:connectedPackedCount(g.farm,l)},()=>CROPS[l.crop].food));if(g.farm.cargo.milk&&o.goods?.milk)food.push('milk');if(g.farm.cargo.egg&&o.goods?.egg&&!g.farm.world.life.hauls.some(h=>h.food==='egg'))food.push('egg');for(const[id,n]of Object.entries(o.extra||{}))if(!g.farm.world.life.hauls.some(h=>h.food===id))for(let i=0;i<Math.min(n,g.farm.world.stock[id]||0);i++)food.push(id);const c=g.ctx;c.save();c.beginPath();c.rect(x-size*.39,y-size*.14,size*.78,size*.42);c.clip();food.forEach((id,i)=>{if(i<7)produce(g,id,x+(i%3-1)*size*.2,y+size*.06-Math.floor(i/3)*size*.13,size*.3);});c.restore();}
 function field(g,a){const p=g.farm,s=p.world.story,j=p.world.jobs[a.id];if(a.id==='carrots'&&s.construction)return;if(a.id==='carrots'||a.x>=720)g.ctx.drawImage(g.art.farmSoil,a.x-180,a.y-125,360,250);if(!j)return;const manual=s.manualPlot===a.id&&j.manual,t=j.elapsed/j.duration,care=cropWork(j);
  const count=manual?3:j.quantity;
  for(let i=0;i<count;i++){const v=cropPosition(a,i,count),x=v.x,y=v.y;
@@ -57,12 +59,15 @@ function guide(g){if(g.connectedPointer||g.time-g.lastInput<4500)return;const p=
  if(goal.kind==='load'){from=FARM_ACTORS.basket;to=FARM_ACTORS.trailer;}
  if(goal.kind==='drive'){from=FARM_ACTORS.tractor;to=from;}
  if(goal.kind==='expand'){from={x:230,y:1010};to=from;}
+ if(goal.kind==='lifeWater'){from=FARM_ACTORS.well||{x:555,y:1050};to=from;}
+ if(goal.kind==='life'){const a=LIFE_PLACES[goal.id],j=p.world.life.jobs[goal.id];if(a){from={x:a.x,y:a.y};to=from;if(goal.action==='seed'){from={x:a.x+175,y:a.y-90};to=lifeFieldPosition(goal.id,Math.max(0,j.planted.findIndex(v=>!v)));}if(goal.action==='collect'){from=a.kind==='field'?lifeFieldPosition(goal.id,Math.max(0,j.picked.findIndex(v=>!v))):{x:a.x+60,y:a.y+100};if(goal.id==='wheat'){from={x:a.x+175,y:a.y+20};to=lifeFieldPosition('wheat',Math.max(0,j.picked.findIndex(v=>!v)));}else to=from;}if(goal.action==='working'&&j&&a.kind==='field'&&j.elapsed>=j.duration*.25){const i=j.care.findIndex(v=>!v);if(i>=0){from={x:a.x+175,y:a.y-75};if(goal.id==='flowers')from={x:a.x,y:a.y-100};to=lifeFieldPosition(goal.id,i);}}if(goal.action==='light'){from={x:a.x,y:a.y-150};to={x:a.x+180,y:a.y-160};}if(goal.action==='litter'){from=LITTER_SPOTS[p.world.life.clean.findIndex(v=>!v)];to={x:1700,y:1150};}if(goal.action==='pondWater'){from={x:1700,y:1030};to=a;}if(goal.action==='trees'){const i=p.world.life.trees.findIndex(v=>v<2);from={x:p.world.life.trees[i]===0?1720:1810,y:760};to=TREE_SPOTS[i];}if(goal.action==='nest'){from={x:1730,y:355};to=a;}}}
+ const upgrade=nextLifeUpgrade(p);if(!p.acceptedOrder&&upgrade&&p.coins>=upgrade.cost){from=upgrade;to=from;}
  if(g.supplyNeed){from=g.supplyNeed.kind==='water'?{x:555,y:1050}:{x:555,y:350};to=from;}
  if(from&&to){const t=Math.max(0,Math.min(1,(q-.15)/.7));g.image('hand',mix(from.x,to.x,t)+20,mix(from.y,to.y,t)+28,68,85);}
 }
-export function drawConnectedFarm(g){const p=g.farm,w=p.world,s=w.story,c=g.ctx;c.drawImage(g.art.connectedGround,0,0,720,1440);homesteadSprite(g,0,180,350,255,240);homesteadSprite(g,1,555,350,200,205);g.drawBuilding(0,555,1050,105,130);
+export function drawConnectedFarm(g){const p=g.farm,w=p.world,s=w.story,c=g.ctx;c.save();c.translate(-(g.worldCamera||0),0);c.drawImage(ownsLife(p,'wheat')?g.art.homeOpen:g.art.connectedGround,0,0,720,1440);drawLifeGround(g);homesteadSprite(g,0,180,350,255,240);homesteadSprite(g,1,555,350,200,205);g.drawBuilding(0,555,1050,105,130);
  for(const a of WORLD_PARCELS)if(w.owned.includes(a.id)&&a.kind==='field'&&a.x<720)field(g,a);animal(g);
- const goal=connectedGoal(p),manual=w.jobs[s.manualPlot]?.manual;if(goal.kind==='plant'){const a=WORLD_PARCELS.find(a=>a.id===goal.id);if(a&&freeWorker(p)>=0)homesteadSprite(g,2,a.x+155,a.y+65,85,130);}
+ drawLife(g);const goal=connectedGoal(p),manual=w.jobs[s.manualPlot]?.manual;if(goal.kind==='plant'){const a=WORLD_PARCELS.find(a=>a.id===goal.id);if(a&&freeWorker(p)>=0)homesteadSprite(g,2,a.x+155,a.y+65,85,130);}
  worldSprite(g,'careStations',1,FARM_ACTORS.can.x,1070,95,135);
  if(!(g.heldObject==='water'&&g.connectedPointer)&&g.returningTool?.kind!=='water')g.image('can',FARM_ACTORS.can.x,FARM_ACTORS.can.y,83,80);
  if(manual&&!s.learnedSeed&&!(g.heldObject==='seeds'&&g.connectedPointer)&&g.returningTool?.kind!=='seeds'){g.image('seed-packet',FARM_ACTORS.seed.x,FARM_ACTORS.seed.y,65,80);const a=WORLD_PARCELS.find(a=>a.id===s.manualPlot);worldItem(g,a.crop,FARM_ACTORS.seed.x,FARM_ACTORS.seed.y,27);}
@@ -79,13 +84,14 @@ export function drawConnectedFarm(g){const p=g.farm,w=p.world,s=w.story,c=g.ctx;
  else worldSprite(g,'connectedVisitor',0,person.x,person.y,110,190);
  c.globalAlpha=1;const carryingAt={x:person.x+(s.stage==='welcome'?-25:walking?5:0),y:person.y+45};if(!loaded&&!['ready','depart','drive'].includes(s.stage)&&!(g.heldObject==='basket'&&g.connectedPointer)&&g.returningTool?.kind!=='basket')basketAt(g,carryingAt.x,carryingAt.y,70,s.stage!=='welcome');
 
- if(!['loading','depart','drive','return','expand','build'].includes(s.stage)){const o=p.acceptedOrder||connectedOffer(p),line=o.lines.find(l=>!l.grown),needed=line?Array.from({length:line.quantity-connectedPackedCount(p,line)},()=>CROPS[line.crop].food):[];if((o.goods?.milk||0)>p.cargo.milk)needed.push('milk');if(needed.length&&s.stage!=='welcome')thought(g,needed.slice(0,5));}
- if(g.connectedPointer&&g.heldObject){const v=g.connectedPointer;if(g.heldObject==='stake')worldSprite(g,'cropCare',0,v.x,v.y-30,35,130);else if(g.heldObject==='basket')basketAt(g,v.x,v.y,105,true);else if(g.heldObject==='hay')worldSprite(g,'connectedHay',0,v.x,v.y,90,70);else g.image(g.heldObject==='seeds'?'seed-packet':g.heldObject==='water'?'can':'milk',v.x-(g.heldObject==='water'?34:0),v.y-45,85,85);}
+ if(!['loading','depart','drive','return','expand','build'].includes(s.stage)){const o=p.acceptedOrder||connectedOffer(p),line=o.lines.find(l=>!l.grown),needed=line?Array.from({length:line.quantity-connectedPackedCount(p,line)},()=>CROPS[line.crop].food):[];if((o.goods?.milk||0)>p.cargo.milk)needed.push('milk');if((o.goods?.egg||0)>p.cargo.egg)needed.push('egg');for(const[id,n]of Object.entries(o.extra||{}))for(let i=0;i<Math.max(0,n-(w.stock[id]||0));i++)needed.push(id);if(needed.length&&s.stage!=='welcome')thought(g,needed.slice(0,5));}
+ drawLifeTool(g);if(g.connectedPointer&&g.heldObject&&!g.heldObject.startsWith('life:')){const v=g.connectedPointer;if(g.heldObject==='stake')worldSprite(g,'cropCare',0,v.x,v.y-30,35,130);else if(g.heldObject==='basket')basketAt(g,v.x,v.y,105,true);else if(g.heldObject==='hay')worldSprite(g,'connectedHay',0,v.x,v.y,90,70);else g.image(g.heldObject==='seeds'?'seed-packet':g.heldObject==='water'?'can':'milk',v.x-(g.heldObject==='water'?34:0),v.y-45,85,85);}
  if(g.returningTool){const r=g.returningTool,t=Math.min(1,(g.time-r.at)/240),u=1-(1-t)**3,to=FARM_ACTORS[({seeds:'seed',water:'can',stake:'stakes'})[r.kind]||r.kind],x=mix(r.from.x,to.x,u),y=mix(r.from.y,to.y,u);if(r.kind==='stake')worldSprite(g,'cropCare',0,x,y,35,130);else if(r.kind==='basket')basketAt(g,x,y,90,true);else if(r.kind==='hay')worldSprite(g,'connectedHay',0,x,y,78,60);else g.image(r.kind==='seeds'?'seed-packet':r.kind==='water'?'can':'milk',x,y,75,80);}
  if(g.pourPoint){for(let i=0;i<4;i++)g.image('water',g.pourPoint.x-12+i*8,g.pourPoint.y-24+(g.time/12+i*11)%45,10,17);}
- for(const f of g.connectedFlights||[]){const t=Math.min(1,(g.time-f.at)/650);produce(g,f.crop,mix(f.x,FARM_ACTORS.basket.x,t),mix(f.y,FARM_ACTORS.basket.y,t)-Math.sin(t*Math.PI)*100,50*(1-t*.4));}
+ for(const f of g.connectedFlights||[]){const t=Math.min(1,(g.time-f.at)/650);produce(g,f.crop,mix(f.x,(f.to||FARM_ACTORS.basket).x,t),mix(f.y,(f.to||FARM_ACTORS.basket).y,t)-Math.sin(t*Math.PI)*100,50*(1-t*.4));}
  if(g.returnCoinsAt&&g.time-g.returnCoinsAt<2000){const t=(g.time-g.returnCoinsAt)/2000;for(let i=0;i<5;i++)g.image('coin',mix(390,80,t)+Math.sin(i)*18,mix(470,55,t)-Math.sin(t*Math.PI)*70,25);}
+ if(g.supplyWalk&&p.water<1){const d=Math.min(110,(g.time-g.supplyWalk.at)/1000*75),x=440+d;animationSprite(g,'farmerWalk',g.reduceMotion?0:walkFrame(d),x,1115,120);g.image('can',x+25,1070,48,45);}
  const learning=g.learningMoment,animalWord=g.wordMoment&&g.time-g.wordMoment.at<3400;if(learning&&!animalWord&&g.time-learning.at<2100)goalWord(g,learning.word,learning.x,learning.y,30,learning.at);
  // Utilities stay quiet. Direction comes from characters, tools and visible work.
- g.rounded(18,22,145,70,24,'#fff9e7',INK,3);g.image('coin',52,57,35);g.text(String(p.coins),112,57,29);g.icon(g.muted?'♪̸':'♪',660,57);guide(g);
+ guide(g);c.restore();g.rounded(18,22,145,70,24,'#fff9e7',INK,3);g.image('coin',52,57,35);g.text(String(p.coins),112,57,29);g.icon(g.muted?'♪̸':'♪',660,57);
 }

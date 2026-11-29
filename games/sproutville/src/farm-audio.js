@@ -4,7 +4,7 @@ export const AUDIO_FILES={
  music:'audio/farm-theme.mp3',water:'audio/water.mp3',harvest:'audio/harvest.mp3',
  seed:'audio/seed.mp3',chime:'audio/chime.mp3',coins:'audio/coins.mp3',
  tractor:'audio/tractor-start.mp3',stepA:'audio/step-a.mp3',stepB:'audio/step-b.mp3',
- soft:'audio/soft-impact.mp3',wood:'audio/wood.mp3',cow:'cow.mp3',duck:'duck.mp3'
+ soft:'audio/soft-impact.mp3',wood:'audio/wood.mp3',cow:'cow.mp3',duck:'duck.mp3',chicken:'audio/animal-chicken.mp3',bird:'audio/animal-bird.mp3',bee:'audio/animal-bee.mp3',deer:'audio/animal-deer.mp3'
 };
 const EFFECTS={
  step:{clip:'stepA',gain:.12,gap:.30,group:'steps'},
@@ -111,7 +111,7 @@ export class FarmAudio{
   return !!this.source(clip,def.gain,def.group,def.rate||1);
  }
  async playAnimal(id,onStart){
-  if(!['cow','duck'].includes(id)||!this.ctx||this.muted||this.hidden)return false;
+  if(!['cow','duck','chicken','bird','bee','deer'].includes(id)||!this.ctx||this.muted||this.hidden)return false;
   const now=this.ctx.currentTime;if(now<(this.cooldowns.get('animal')||0))return false;
   const request=++this.animalRequest,buffer=await this.load(id);
   if(!buffer||request!==this.animalRequest||this.muted||this.hidden||this.ctx.currentTime-now>1.5)return false;
