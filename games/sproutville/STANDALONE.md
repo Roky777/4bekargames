@@ -33,3 +33,11 @@ Existing coins, land, stocks and workers are retained. Older pre-connected order
 The complete connected progression is implemented; hands-on child playtesting is still needed to validate comprehension and enjoyment. This is not a claim that the game is perfect or that educational outcomes have been measured. This release's automated simulation completes 32 deliveries and purchases all planned expansions using earned money without injected supplies.
 
 The public controller is src/connected-farm-game.js. Connected-farm modules hold the starter loop; farm-life modules extend it with production, expansion, habitats and interactions. PNG art shares the same map. ASSET_PROMPTS.md records artwork provenance, assets/audio/CREDITS.md records music/effects sources, and assets/FONT-LICENSE.txt records the font licence.
+
+## New restoration story opening
+
+New farms begin with a neglected first plot, closed seed shop and damaged barn. Drag branches, stones and weeds into the wheelbarrow; the revealed coins fund rebuilding. Only the next useful action is active. Repair the seed shop (6 coins), then the barn (6 coins), then buy Daisy (8 coins). A real four-pose repair animation works at the building while it changes from damaged to scaffolding to complete. Put hay in the trough and Daisy walks through the gate to her new barn using a four-pose cow walk. That feeding starts her first milk cycle. The visiting neighbour then begins the existing grow–prepare–deliver–expand loop on the same land.
+
+The three clearings reveal 4 coins each. With the initial 10 coins this pays for all opening purchases; the first delivery still funds the adjoining field. Each cleared object, paid repair and cow arrival survives reloading. Previously saved connected farms retain their progress and do not replay the opening.
+
+Open `index.html?story=restore` to play a separate persistent new-story save while keeping the earlier default farm intact. Reloading this link continues that story, rather than restarting it each time. Farming stays portrait; only delivery uses landscape.

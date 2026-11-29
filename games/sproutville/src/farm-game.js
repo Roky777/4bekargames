@@ -7,7 +7,7 @@ import {drawOrders,drawLivingFarm,drawVillage,drawSupplies,drawWorkshop,drawBatc
 import {FarmAudio} from './farm-audio.js';
 import {createDrive,tickDrive} from './hill-drive.js';
 import {drawHillRoad,drawDriveReward} from './hill-view.js';
-const KEY='sproutville:living-farm:v2',W=720,H=1440,INK='#47372b';
+const KEY=new URLSearchParams(globalThis.location?.search||'').get('story')==='restore'?'sproutville:restoration-story:v1':'sproutville:living-farm:v2',W=720,H=1440,INK='#47372b';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export class FarmGame extends GardenGame{
  constructor(root,art){super(root,art);this.fxs=new FarmAudio();try{this.farm=normalizeFarm(JSON.parse(localStorage.getItem(KEY)||'null'));}catch{this.farm=newFarm();}this.save=cleanSave({deliveries:this.farm.deliveries,crops:this.farm.crops,session:this.farm.session});if(this.farm.session)this.order=this.farm.session;this.screen='farm';this.paused=false;this.notice='';this.road=null;this.refresh();window.addEventListener('keydown',e=>{if(this.screen!=='play'||this.order.phase!=='drive')return;if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();this.road??=createDrive(this.farm.deliveries,this.farm.built.includes('truck'));if(e.key===' '||e.key==='ArrowLeft')this.road.braking=true;else this.road.gas=true;}});window.addEventListener('keyup',e=>{if(!this.road)return;if(e.key===' '||e.key==='ArrowLeft')this.road.braking=false;if(e.key==='ArrowRight')this.road.gas=false;});}

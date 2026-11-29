@@ -31,3 +31,15 @@ Automated coverage checks mechanics and reachability, not enjoyment or reading i
 During the child playtest, observe whether the child recognises the request, follows the planting demonstration, understands a worker carrying a crate, follows the path into purchased land, supplies a recipe, and notices the lasting habitat reward. Record hesitation and simplify that exact step. Do not describe replay motivation, child comprehension or educational effectiveness as proven by unit tests. Spoken name/letter narration remains deferred as requested; recorded animal sounds and word cues are included.
 
 New PNG provenance and prompts: [FULL_FARM_ASSET_PROMPTS.md](FULL_FARM_ASSET_PROMPTS.md). The existing first-section document remains a historical scope record; this document describes the expanded release.
+
+## Restoration story extension
+
+The requested earlier beginning is now playable: clear the first plot, rebuild the seed shop and barn, purchase Daisy, and lead her home with hay. The neighbour's first crop/milk request follows that restoration, rather than arriving to an already finished farm. Each step is shown by the actual object and a short drag/tap demonstration. Only one purchase is available at a time. A four-pose builder repairs the building; a four-pose cow walk follows the real gate path. Neither a pre-owned cow nor its care targets appear before the purchase and arrival.
+
+The opening budget is explicit: 10 initial coins + three 4-coin discoveries − 6 shop − 6 barn − 8 cow = 2 coins remaining. The first real delivery still pays for the adjoining field. Automated tests exercise the complete restoration through planting, milk, loading, driving, payment and that expansion; also cancellation, misplaced drops, reloading during construction, one-time charges, and legacy-farm preservation.
+
+Existing farms do not lose progress. The `?story=restore` entry uses a separate stable save namespace for reviewing the new beginning; it resumes on reload. The normal entry still starts restoration for genuinely new players. Existing crop-care and later-world fixtures explicitly begin after restoration so their test scope remains unchanged.
+
+Restoration browser review: the actual Chrome game booted with only the sound, three clearing targets and wheelbarrow exposed. All three native drag gestures cleared the field and brought the coin balance to 22. Repairing the seed shop charged 6, displayed its animated worker/scaffold and then exposed only the barn repair. This supplements the automated state and touch tests; it is not a child-comprehension study.
+
+The browser review then completed the barn repair and cow purchase, reloaded at the hay-leading step with the balance still at 2, and successfully dragged hay into the trough. The recorded cow call and walking sequence started in the actual game. Animal word placement follows the moving cow during arrival, clear of the well.

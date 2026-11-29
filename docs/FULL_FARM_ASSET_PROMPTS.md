@@ -46,3 +46,28 @@ Transparent PNG sprite atlas 3 columns by 2 rows, SIX original farm construction
 
 Selected generated originals remain in `/Users/rax/.codex/generated_images/01a21c64-7345-7fc1-a083-66f4d5d992c7/`.
 
+## Playable restoration opening — 29 November 2026
+
+Original PNGs made with the imagegen skill, matching this project's established buildings, farmer and animals. Final selected files are local in `games/sproutville/assets/`. No art was taken from reference apps.
+
+### restoration-buildings.png
+
+References: `homestead-kit.png`, `farm-buildings.png`.
+
+Create original transparent PNG game sprite atlas TWO columns TWO rows, FOUR isolated subjects in equal cells with big transparent gutters. Match the supplied farm cartoon art, thick warm brown outlines, cheerful simple cel shading and gentle slightly overhead perspective. TOP LEFT: the small green-roof seed shop from reference image 1 in a neglected but safe repairable state: faded green roof with two missing shingles, closed crooked wooden shutters, a loose porch board and two small weeds. TOP RIGHT: exactly that shop during repair, fresh green roof, small wooden scaffolding and ladder at one side, spare plank at base, no people. BOTTOM LEFT: the red blue-roof barn from reference image 2 in a neglected but repairable state, missing blue shingles, faded red boards, doors held closed by two loose planks, little weeds, NO hay or animals. BOTTOM RIGHT: the same barn partly repaired, fresh red boards and blue roof, a modest small scaffold and ladder at the side, no animals or people. Buildings must retain the references' shape, perspective and scale. Every complete building fits inside its equal cell including roof and base. No text, UI, borders, backdrop, haze, glow, or cast shadows.
+
+### restoration-debris.png
+
+References: `homestead-kit.png`.
+
+Transparent PNG game sprite atlas FOUR columns ONE row, FOUR isolated clean cartoon objects with generous transparent gutters. Thick warm brown outlines and bright simple cel shading exactly matching this farm's original art. Left to right: a low tangled pile of three dry brown branches and two small green weeds; a low cluster of three smooth grey pebbles with one tuft of weeds between them; a small low bush of overgrown broad green weeds with visible roots and soil clump; a simple rustic empty wooden wheelbarrow, one dark wheel and two handles, shallow open tray clearly visible, viewed slightly from above. These are safe cheerful land-clearing objects for a child farm restoration intro. No people, UI, text, glow, scenery or background. Exactly four complete separated subjects in equal cells.
+
+### restoration-builder.png
+
+References: `farmer-walk.png`.
+
+Original transparent PNG animation strip FOUR equal columns ONE row, FOUR sequential frames of the exact same friendly farmer character from this reference. Same straw hat, green shirt, blue overalls, brown boots, body scale, warm dark outline, clean cartoon shading. Side three-quarter view facing RIGHT, kneeling at a small wooden repair plank at his feet. Animation: lift a small wooden mallet; lower the mallet halfway; tap a peg in the plank; recover and lift. This is gentle building repair work, no danger. Keep all four poses at identical scale, head position and common boot ground baseline with big transparent gutters; whole person and mallet fit inside each cell. No scenery, buildings, text, effects, haze or shadows. Exactly four poses, one continuous horizontal row.
+
+### restoration-cow-walk.png
+
+Four original side-view cow walking poses, matching the existing brown-and-white cow, on an actual transparent PNG strip. Constant cropped frame bounds keep the body scale and hoof baseline stable. The repair worker uses equivalent stable four-pose strip geometry. Selected generated originals remain in `/Users/rax/.codex/generated_images/01a21c64-7345-7fc1-a083-66f4d5d992c7/`.

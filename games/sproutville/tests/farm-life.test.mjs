@@ -4,7 +4,7 @@ import{establishWorld,freeWorker,tickWorld,worldReady}from'../src/farm-world-sta
 import{ensureConnectedFarm,connectedGoal,ROW_SPOTS,FARM_ACTORS}from'../src/connected-farm-state.js';
 import{LIFE_UPGRADES,LIFE_PLACES,ensureLife,ownsLife,farmWidth,nextLifeUpgrade,buyLifeUpgrade,startLifeJob,plantLifeSeed,tickLife,pickLife,assistLife,clearLifeCloud,restoreLife,lifeNeed,lifeFieldPosition,lifeOutputPosition}from'../src/farm-life-state.js';
 import{ConnectedFarmGame}from'../src/connected-farm-game.js';import{newOrder,cleanSave}from'../src/garden-state.js';import{applyLifeTool}from'../src/farm-life-input.js';
-function farm(){const p=establishFarm(newFarm());establishWorld(p);ensureConnectedFarm(p);p.world.story.stage='meet';return p;}
+function farm(){const p=establishFarm(newFarm());establishWorld(p);ensureConnectedFarm(p);p.world.story.foundation=null;if(!p.world.owned.includes('pasture'))p.world.owned.push('pasture');p.world.story.stage='meet';return p;}
 function runtime(p=farm()){const g=Object.create(ConnectedFarmGame.prototype);Object.assign(g,{farm:p,save:cleanSave(),order:newOrder(),screen:'farm',time:1000,lastInput:0,particles:[],flights:[],hits:[],worldCamera:0,worldTarget:0,worldPanel:null,connectedFlights:[],lastCowCall:1000,muted:true,surface:{setPointerCapture(){},releasePointerCapture(){}}});g.storeFarm=()=>{};g.tone=()=>{};g.particle=()=>{};g.announce=()=>{};g.point=e=>e;g.setHits=hits=>g.hits=hits;return g;}
 const ticks=(p,n=700)=>{for(let i=0;i<n;i++)tickLife(p,.1);};
 function expanded(){const p=farm();p.world.story.firstExpansion=true;p.world.owned.push('carrots');p.world.life.unlocked=LIFE_UPGRADES.map(u=>u.id);p.world.workers=4;return p;}

@@ -1,3 +1,4 @@
+import {drawFoundation} from './farm-foundation-view.js';
 import {lifeItem,drawLifeGround,drawLife,drawLifeTool} from './farm-life-view.js';
 import {LIFE_PLACES,TREE_SPOTS,LITTER_SPOTS,lifeFieldPosition,lifeOutputPosition,ownsLife,nextLifeUpgrade} from './farm-life-state.js';
 import {cropWork,careKind,canJoinCrop,cropPosition,carePosition} from './connected-crop-care.js';
@@ -46,7 +47,7 @@ function field(g,a){const p=g.farm,s=p.world.story,j=p.world.jobs[a.id];if(a.id=
 function animal(g){const p=g.farm,s=p.world.story,j=p.world.animalJobs.cow,needs=(p.acceptedOrder?.goods?.milk||0)>p.cargo.milk;g.drawBuilding(1,555,650,235,205);const feeding=j&&j.elapsed<j.duration;const x=555+(feeding?Math.sin(g.time/130)*3:Math.sin(g.time/1500)*6),y=feeding?800:775;g.pet('cow',x,y,70);storySprite(g,4,575,875,130,80);
  if(needs&&!j&&!(g.heldObject==='hay'&&g.connectedPointer)&&g.returningTool?.kind!=='hay'){worldSprite(g,'connectedHay',0,FARM_ACTORS.hay.x,FARM_ACTORS.hay.y,78,60);}
  worldSprite(g,'careStations',2,640,935,95,85);if(j?.elapsed>=j?.duration&&!(g.heldObject==='milk'&&g.connectedPointer)&&g.returningTool?.kind!=='milk'){g.image('milk',FARM_ACTORS.milk.x,FARM_ACTORS.milk.y,48,70);}
- if(g.wordMoment?.animal==='cow'&&g.time-g.wordMoment.at<3400)goalWord(g,'COW',555,545,48,g.wordMoment.at);
+ if(g.wordMoment?.animal==='cow'&&g.time-g.wordMoment.at<3400)goalWord(g,'COW',555,520,48,g.wordMoment.at);
 }
 function guide(g){if(g.connectedPointer||g.time-g.lastInput<4500)return;const p=g.farm,s=p.world.story,goal=connectedGoal(p),q=(g.time%2200)/2200;let from,to;
  if(goal.kind==='neighbour'){const v=neighbourPoint(g);from={x:v.x+20,y:v.y+30};to=from;}
@@ -65,7 +66,7 @@ function guide(g){if(g.connectedPointer||g.time-g.lastInput<4500)return;const p=
  if(g.supplyNeed){from=g.supplyNeed.kind==='water'?{x:555,y:1050}:{x:555,y:350};to=from;}
  if(from&&to){const t=Math.max(0,Math.min(1,(q-.15)/.7));g.image('hand',mix(from.x,to.x,t)+20,mix(from.y,to.y,t)+28,68,85);}
 }
-export function drawConnectedFarm(g){const p=g.farm,w=p.world,s=w.story,c=g.ctx;c.save();c.translate(-(g.worldCamera||0),0);c.drawImage(ownsLife(p,'wheat')?g.art.homeOpen:g.art.connectedGround,0,0,720,1440);drawLifeGround(g);homesteadSprite(g,0,180,350,255,240);homesteadSprite(g,1,555,350,200,205);g.drawBuilding(0,555,1050,105,130);
+export function drawConnectedFarm(g){if(drawFoundation(g))return;const p=g.farm,w=p.world,s=w.story,c=g.ctx;c.save();c.translate(-(g.worldCamera||0),0);c.drawImage(ownsLife(p,'wheat')?g.art.homeOpen:g.art.connectedGround,0,0,720,1440);drawLifeGround(g);homesteadSprite(g,0,180,350,255,240);homesteadSprite(g,1,555,350,200,205);g.drawBuilding(0,555,1050,105,130);
  for(const a of WORLD_PARCELS)if(w.owned.includes(a.id)&&a.kind==='field'&&a.x<720)field(g,a);animal(g);
  drawLife(g);const goal=connectedGoal(p),manual=w.jobs[s.manualPlot]?.manual;if(goal.kind==='plant'){const a=WORLD_PARCELS.find(a=>a.id===goal.id);if(a&&freeWorker(p)>=0)homesteadSprite(g,2,a.x+155,a.y+65,85,130);}
  worldSprite(g,'careStations',1,FARM_ACTORS.can.x,1070,95,135);
