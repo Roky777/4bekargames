@@ -91,5 +91,7 @@ export function lifeGoal(p){const l=p.world.life;if(!l)return null;
 
 export function busyLifeGoal(p){const l=p.world.life,entries=Object.entries(l.jobs);const ready=entries.find(([,j])=>j.elapsed>=j.duration);if(ready)return{kind:'life',id:ready[0],action:'collect'};const manual=entries.find(([,j])=>j.manual);if(manual)return{kind:'life',id:manual[0],action:'seed'};const base=Object.entries(p.world.jobs).find(([,j])=>j.elapsed>=j.duration);if(base)return{kind:'harvest',id:base[0]};if(entries.length)return{kind:'life',id:entries[0][0],action:entries[0][1].cloud?'light':'working'};return{kind:l.build?'lifeBuilding':'growing',id:l.build?.id};}
 
-export function lifeCarryPath(id){const a=LIFE_PLACES[id];return[[a.x+110,a.y+90],[a.x+180,a.y+130],[1160,1270],[715,1270],[440,1130],[435,730],[390,515]];}
+export function lifeCarryPath(id){const a=LIFE_PLACES[id],out=lifeOutputPosition(id),lane=Math.floor(a.x/720)*720+440,start=a.kind==='field'?[a.x+110,a.y+90]:[out.x+65,out.y+75];return[start,[lane,Math.max(a.y+135,start[1])],[lane,1310],[1160,1310],[715,1310],[440,1130],[435,730],[390,515]];}
 export function lifeCarrySeconds(id){const path=lifeCarryPath(id);return path.slice(1).reduce((n,v,i)=>n+Math.hypot(v[0]-path[i][0],v[1]-path[i][1]),0)/145;}
+
+export function lifeOutputPosition(id){const a=LIFE_PLACES[id];return id==='pond'?{x:1740,y:1230}:id==='coop'?{x:1350,y:900}:id==='mill'?{x:1160,y:505}:id==='kitchen'?{x:1290,y:1245}:{x:a.x+60,y:a.y+100};}

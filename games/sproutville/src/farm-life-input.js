@@ -1,8 +1,8 @@
-import {LIFE_PLACES,TREE_SPOTS,LITTER_SPOTS,farmWidth,ownsLife,startLifeJob,plantLifeSeed,assistLife,clearLifeCloud,pickLife,restoreLife,buyLifeUpgrade,lifeFieldPosition,lifeNeed} from './farm-life-state.js';
+import {LIFE_PLACES,TREE_SPOTS,LITTER_SPOTS,farmWidth,ownsLife,startLifeJob,plantLifeSeed,assistLife,clearLifeCloud,pickLife,restoreLife,buyLifeUpgrade,lifeFieldPosition,lifeOutputPosition,lifeCarryPath,lifeNeed} from './farm-life-state.js';
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export function focusLife(g,id){const a=LIFE_PLACES[id];if(a)g.worldTarget=Math.max(0,Math.min(farmWidth(g.farm)-720,Math.floor(a.x/720)*720));}
 function changed(g,word,pos,sound='seed'){g.lastInput=g.time;g.fxs?.play(sound);if(word&&pos)g.learningWord(word,pos.x,pos.y-125);g.storeFarm();g.refresh();}
-export function collectLife(g,id,index,options={}){const result=pickLife(g.farm,id,index,options);if(!result)return false;const a=LIFE_PLACES[id],pos=a.kind==='field'?lifeFieldPosition(id,index):{x:a.x+60,y:a.y+100};g.connectedFlights.push({crop:result.food,...pos,at:g.time,to:{x:a.x+110,y:a.y+90}});changed(g,id==='wheat'?'GRAIN':id==='beans'?'BEAN':id==='grass'?'HAY':result.food.toUpperCase(),a,'pluck');return true;}
+export function collectLife(g,id,index,options={}){const result=pickLife(g.farm,id,index,options);if(!result)return false;const a=LIFE_PLACES[id],pos=a.kind==='field'?lifeFieldPosition(id,index):lifeOutputPosition(id);g.connectedFlights.push({crop:result.food,...pos,at:g.time,to:{x:lifeCarryPath(id)[0][0]+20,y:lifeCarryPath(id)[0][1]-60}});changed(g,id==='wheat'?'GRAIN':id==='beans'?'BEAN':id==='grass'?'HAY':result.food.toUpperCase(),a,'pluck');return true;}
 export function lifeButton(g,h,{accessible=false}={}){const p=g.farm,l=p.world.life;if(!h.type.startsWith('life'))return false;
  if(h.type==='lifetravel'){g.cancel();const boundary=Number(h.id);g.worldTarget=(g.worldCamera||0)<boundary-350?boundary+5:boundary-715;g.worldTarget=Math.max(0,Math.min(farmWidth(p)-720,g.worldTarget));return true;}
  if(h.type==='lifeanimal'){g.careAnimal=h.id;g.animalSound();return true;}
